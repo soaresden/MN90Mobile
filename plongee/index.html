@@ -425,6 +425,16 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
 .touch #budReply kbd{display:none}
 @keyframes pulse{to{box-shadow:0 0 12px var(--lagoon),3px 3px 0 #000}}
 @media (pointer:coarse) and (orientation:landscape) and (max-height:520px){ #budReply{top:calc(26% + 44px + env(safe-area-inset-top,0px))} #budReply button{font-size:16px;padding:5px 10px} }
+
+#assistInfo{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-family:var(--f-read);font-weight:600;font-size:19px;padding:4px 6px 4px 12px;pointer-events:auto;border-color:#9be7c4;white-space:nowrap}
+#assistInfo svg.ico{color:#9be7c4}
+#assistInfo button{display:flex;align-items:center;gap:5px;font-family:var(--f-read);font-weight:700;font-size:15px;text-transform:none;letter-spacing:0;padding:3px 9px;touch-action:none}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){ #assistInfo{bottom:calc(52px + env(safe-area-inset-bottom,0px));font-size:15px} }
+
+#bTalk{position:absolute;right:calc(256px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:62px;height:62px;padding:0;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;pointer-events:auto;border-color:#9be7c4;color:#9be7c4;touch-action:none}
+#bTalk svg.ico{width:30px;height:30px}
+#bTalk kbd{font-size:9px;padding:0 3px;border-width:1px}
+.touch #bTalk{display:none}
 #mn90Back{color:var(--dim);font-size:18px;text-decoration:none;align-self:flex-start}
 #mn90Back:hover{color:var(--lagoon)}
 </style>
@@ -470,6 +480,7 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
       <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5"/></symbol>
       <symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/></symbol>
       <symbol id="i-wreck" viewBox="0 0 24 24"><path d="M12 6v15M7 10h10M5 15a7 7 0 0 0 14 0"/><circle cx="12" cy="4.5" r="1.8"/></symbol>
+      <symbol id="i-talk" viewBox="0 0 24 24"><path d="M4 4h16v12h-9l-5 4v-4H4z"/><path d="M9 8.5c1-.9 2-.9 3 0s2 .9 3 0M9 12h5"/></symbol>
       <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
       <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM4 4l16 16"/></symbol>
       <symbol id="i-buddy" viewBox="0 0 24 24"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5"/></symbol>
@@ -529,6 +540,8 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
     <div id="cmpInfo" hidden></div>
     <div id="toasts" aria-live="polite"></div>
     <div class="panel" id="budSign" hidden></div>
+    <div class="panel" id="assistInfo" hidden></div>
+    <button type="button" id="bTalk" aria-label="Signes au binôme" title="Signes : maintiens, glisse, relâche"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg><kbd>T</kbd></button>
     <div id="budReply" hidden><button type="button" id="rOk"><svg class="ico" aria-hidden="true"><use href="#g-ok"/></svg><span>Ça va</span><kbd>1</kbd></button><button type="button" id="rNo"><svg class="ico" aria-hidden="true"><use href="#g-notok"/></svg><span>Ça va pas</span><kbd>2</kbd></button></div>
     <div class="panel" id="myCap" hidden></div>
   </div>
@@ -541,7 +554,7 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
       <button id="tScan" type="button" aria-label="Scanner" title="Scanner"><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg></button>
       <button id="tAct" type="button" aria-label="Action" title="Action"><svg class="ico" aria-hidden="true"><use href="#i-act"/></svg></button>
       <button id="tDown" type="button" aria-label="Descendre" title="Descendre"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
-      <button id="tSign" type="button" aria-label="Gestes" title="Gestes"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg></button>
+      <button id="tSign" type="button" aria-label="Signes" title="Signes"><svg class="ico" aria-hidden="true"><use href="#i-talk"/></svg></button>
       <button id="tBook" type="button" aria-label="Carnet" title="Carnet"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></button>
     </div>
   </div>
@@ -602,7 +615,7 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
       </div>
       <details class="ctrl-det"><summary>Commandes</summary>
       <div class="ctrls">
-        <div class="panel"><h3>CLAVIER + SOURIS</h3><p>ZQSD / WASD palmer · Maj palmage rapide · Espace sauter, puis gonfler la stab · C ou clic droit purger · Ctrl palmer vers le bas · clic ou F lampe · Q coup de lampe · R maintenu scanner · T gestes (ou 1 à 0) · K boussole carte / cap · E action · M écran de l'ordi · V visibilité · Tab carnet</p></div>
+        <div class="panel"><h3>CLAVIER + SOURIS</h3><p>ZQSD / WASD palmer · Maj palmage rapide · Espace sauter, puis gonfler la stab · C ou clic droit purger · Ctrl palmer vers le bas · clic ou F lampe · Q coup de lampe · R maintenu scanner · bulle, T ou bouton du milieu : signes (maintenir, glisser, relâcher ; ou 1 à 0) · K boussole carte / cap · E action · M écran de l'ordi · V visibilité · Tab carnet</p></div>
         <div class="panel"><h3>MANETTE PLAYSTATION</h3><p>Sticks palmer / regarder · L3 palmage rapide · R2 / L2 palmer haut / bas · ▲ gonfler · ▼ purger · ◀ pony · ▶ flash · R1 scanner · L1 écran de l'ordi · ✕ action · □ lampe · △ carnet</p></div>
         <div class="panel"><h3>TACTILE</h3><p>Pouce gauche nager · glisser à droite pour regarder · boutons à l'écran</p></div>
       </div>
@@ -2781,6 +2794,7 @@ function updatePlayer(dt){
     // la flottabilité est une force : ~170 kg à mettre en mouvement (plongeur, bloc, eau entraînée), freinés par la traînée.
     // 1 kg de lest en trop : on coule à ~0,3 m/s ; 5 kg : ~0,7 m/s.
     if(GEAR.bcd==='real' && P.y<.2){ const F=netBuoy(dd)*9.81; DV.vb+=(F-95*DV.vb*Math.abs(DV.vb))/170*dt; DV.vb=clamp(DV.vb,-1.4,1.4); } else DV.vb=0; }
+  if(BUD.on && BUD.assist) assistStep(dt);
   vel.lerp(wish,Math.min(1,dt*2.4));
   const ox=P.x, oz=P.z;
   P.addScaledVector(vel,dt); P.y+=(DV.vb||0)*dt;
@@ -3252,7 +3266,7 @@ function budEnsure(){
   if(want && !BUD.hand){ BUD.hand=buildHand(); BUD.hand.root.scale.setScalar(1.05); scene.add(BUD.hand.root); }
   BUD.on=want; if(BUD.hand) BUD.hand.root.visible=false;
 }
-function budReset(){ BUD.th=yaw; BUD.side=1; BUD.bar=200; BUD.half=BUD.res=false; BUD.share=BUD.giveAir=false; BUD.queue=[]; BUD.q.steps=[]; BUD.pending=null; BUD.wait=0; BUD.tries=0; BUD.asking=0; BUD.askT=R(45,70); BUD.front=0; BUD.place=true; BUD.cool={}; }
+function budReset(){ BUD.assist=null; BUD.assistArm=false; BUD.th=yaw; BUD.side=1; BUD.bar=200; BUD.half=BUD.res=false; BUD.share=BUD.giveAir=false; BUD.queue=[]; BUD.q.steps=[]; BUD.pending=null; BUD.wait=0; BUD.tries=0; BUD.asking=0; BUD.askT=R(45,70); BUD.front=0; BUD.place=true; BUD.cool={}; }
 const budQ=(id,bar)=>BUD.queue.push([id,bar]);
 const budCool=(k,s)=>{ if((BUD.cool[k]||0)>S.time) return false; BUD.cool[k]=S.time+s; return true; };
 const bfwd=new V3(), bto=new V3(), bslot=new V3(), btmp=new V3();
@@ -3273,15 +3287,16 @@ function budHear(id){
   const answered=BUD.wait>0; BUD.wait=0;
   switch(id){
     case 'lamp': BUD.front=8; budQ('okq'); BUD.waitNext=true; break;
-    case 'ok': if(answered){ BUD.tries=0; BUD.front=0; } else budQ('ok'); break;
-    case 'notok': BUD.front=14; budQ('okq'); budQ('up'); break;
+    case 'ok': if(BUD.assist){ BUD.assist=null; BUD.assistArm=false; budQ('ok'); toast('Tu reprends la main.'); break; }
+      if(answered){ BUD.tries=0; BUD.front=0; } else budQ('ok'); break;
+    case 'notok': BUD.front=14; budQ('up'); BUD.assistArm=true; break;
     case 'up': budQ('ok'); BUD.front=4; break;
     case 'down': if(BUD.bar<=60){ budQ('air'); budQ('up'); } else budQ('ok'); break;
     case 'there': budQ('ok'); BUD.goDir.set(fwd.x,0,fwd.z).normalize(); BUD.goT=9; BUD.front=0; break;
     case 'stop': budQ('ok'); BUD.stopT=7; break;
     case 'narc': budQ('up'); BUD.front=9; break;
     case 'air': budQ('ok'); budQ('air'); break;
-    case 'noair': BUD.front=30; BUD.giveAir=true; budQ('ok'); break;
+    case 'noair': BUD.front=30; BUD.giveAir=true; budQ('ok'); BUD.assistArm=true; break;
     case 'cold1': budQ('ok'); break;
     case 'cold2': budQ('ok'); budQ('up'); break;
     case 'cold3': budQ('up'); BUD.front=8; break;
@@ -3295,7 +3310,7 @@ function updateBuddy(dt){
   // --- où se placer ---
   const preJump = S.deck==='wait'||S.deck==='air';
   if(preJump){ bslot.set(P.x-Math.sin(yaw)*3.2,-.35,P.z-Math.cos(yaw)*3.2); if(heightAt(bslot.x,bslot.z)>-1.2) bslot.set(P.x-Math.sin(yaw)*5,-.35,P.z-Math.cos(yaw)*5); }
-  else if(BUD.share || BUD.giveAir){ bslot.copy(P).addScaledVector(fwd,.85).addScaledVector(right,.25); bslot.y=P.y-.05; }
+  else if(BUD.share || BUD.giveAir || BUD.assist){ bslot.set(P.x-Math.sin(yaw)*.95,P.y-.3,P.z-Math.cos(yaw)*.95).addScaledVector(right,.3); }
   else if(BUD.front>0 || BUD.asking>0 || BUD.q.steps.length){
     // pour te parler il se met dans ton champ… puis il ne te court plus après quand tu tournes la tête
     if(youSeeBud() && BUD.pos.distanceTo(P)<vr) bslot.copy(BUD.pos);
@@ -3377,9 +3392,11 @@ function updateBuddy(dt){
   // file des signes : un signe après l'autre, avec un petit temps de lecture
   if(!BUD.q.steps.length){ if(BUD.gap>0) BUD.gap-=dt; else if(BUD.queue.length){ const [id,bar]=BUD.queue.shift(); BUD.q.steps=signSteps(id,id==='air'?BUD.bar:bar); BUD.q.i=0; BUD.q.t=0; BUD.sayId=id; BUD.gap=.45; if(id!=='look') BUD.pointAt=null; if(id==='okq') BUD.askT=R(55,85); } }
   if(BUD.waitNext && !BUD.q.steps.length && !BUD.queue.length){ BUD.waitNext=false; BUD.wait=12; }
+  if(BUD.assistArm && !BUD.q.steps.length && !BUD.queue.length && !BUD.giveAir && budDist()<1.8 && P.y<-1){ BUD.assistArm=false; BUD.assist={ph:'asc', safety:0}; toast('Remontée assistée : ton binôme te tient et gère ta stab. (« Ça va » pour reprendre la main)'); }
+  if(BUD.assist){ BUD.front=Math.max(BUD.front,1); BUD.att=1; BUD.distrDur=0; }
   // octopus : il te tend son détendeur de secours
   if(BUD.giveAir && budDist()<1.7){ BUD.giveAir=false; BUD.share=true; DV.src='buddy'; sfx.purgeSnd&&sfx.purgeSnd(); toast('Octopus du binôme · X pour le rendre'); }
-  if(BUD.share && (budDist()>3.2 || P.y>-.4)){ BUD.share=false; if(DV.src==='buddy') DV.src='main'; }
+  if(BUD.share && (budDist()>3.2 || (P.y>-.4 && !BUD.assist))){ BUD.share=false; if(DV.src==='buddy') DV.src='main'; }
   // --- air, bulles, lampe ---
   const bd=Math.max(0,-BUD.pos.y);
   if(BUD.pos.y<-.6){ BUD.bar=Math.max(0,BUD.bar-16*pAmb(bd)*dt*DIVE_X/60/12*(S.sprint?1.4:1));
@@ -3408,6 +3425,7 @@ function updateHands(dt){
   let bs='';
   if(BUD.on && BUD.q.steps.length && youSeeBud()) bs=SIGN_ICO[BUD.sayId]+'|'+(BUD.q.cap||'');
   if(cache.bs!==bs){ cache.bs=bs; H.budSign.hidden=!bs; if(bs){ const [ic,c]=bs.split('|'); const id=BUD.sayId; H.budSign.innerHTML=`<svg class="ico" aria-hidden="true"><use href="#i-buddy"/></svg><svg class="ico big" aria-hidden="true"><use href="#${ic}"/></svg><span>${id==='air'&&c?c:SIGN_LBL[id]||''}</span>`; } }
+  { const ai=BUD.on&&BUD.assist&&S.mode==='play' ? BUD.assist.info||'' : ''; if(cache.ai!==ai){ cache.ai=ai; H.assistInfo.hidden=!ai; if(ai) H.assistInfo.innerHTML=`<svg class="ico" aria-hidden="true"><use href="#i-buddy"/></svg><span>${ai}</span><button type="button" id="assistOk"><svg class="ico" aria-hidden="true"><use href="#g-ok"/></svg>Ça va</button>`; } }
   // il te pose une question : boutons de réponse bien visibles
   const ask = BUD.on && S.mode==='play' && (BUD.wait>0 || (BUD.sayId==='okq' && BUD.q.steps.length>0));
   if(cache.ask!==ask){ cache.ask=ask; H.budReply.hidden=!ask; if(ask) tone(1300,.04,'square',.03); }
@@ -3418,6 +3436,29 @@ function updateHands(dt){
   postMat.uniforms.uFlashB.value = BUD.on&&BUD.flashT>0&&budDist()<budVis()*2.6+2&&((BUD.flashT*9)|0)%2===0 ? 1 : 0;
 }
 
+/* ---------- remontée assistée ---------- */
+// Le binôme te tient par la stab : remontée à 10 m/min, paliers obligatoires, palier de sécurité,
+// puis en surface il gonfle ta stab et te remorque vers le bord.
+function assistStep(dt){
+  const A=BUD.assist, d=Math.max(0,-P.y), dmn=dt*DIVE_X/60;
+  // il règle ta stab à l'équilibre (et bien gonflée en surface)
+  const neutral=Math.max(0,-(DV.K+suitV(d)-gasKg()));
+  DV.bcd=(neutral+(A.ph==='tow'?5:0))*pAmb(d); DV.vb=0;
+  wish.x=0; wish.z=0;
+  const owed=DV.plan&&DV.plan.length;
+  if(A.ph==='asc'){
+    let tgt = owed ? DV.ceil : (DV.maxD>6 && A.safety<1 ? 3 : 0);
+    if(tgt>0 && d<=tgt+.4){ wish.y=clamp((d-tgt)*.8,-.2,.2); if(!owed && tgt===3) A.safety+=dmn; A.info = owed ? `Palier ${tgt} m · ${fmtMin(DV.plan[0][1])}` : `Palier de sécurité 3 m · ${fmtMin(Math.max(0,1-A.safety))}`; }
+    else { wish.y = d>tgt+3 ? .33 : .22; A.info=`Remontée assistée · ${Math.round(d)} m → ${tgt} m`; }
+    if(d<.45 && !owed){ A.ph='tow'; sfx.inflateSnd&&sfx.inflateSnd(); toast('Surface : ton binôme gonfle ta stab et te remorque vers le bord.'); }
+  } else {
+    wish.y=0; const dx=LV.station.x-P.x, dz=LV.station.z-P.z, L=Math.hypot(dx,dz);
+    if(L>1){ const sp=Math.min(1.1,L*.3); wish.x=dx/L*sp; wish.z=dz/L*sp; }
+    A.info=`Remorquage vers le bord · ${Math.round(L)} m`;
+    if(nearStation()){ BUD.assist=null; BUD.share=false; if(DV.src==='buddy') DV.src='main'; toast('Ramené au bord par ton binôme. Tout va bien.'); budQ('ok'); }
+  }
+}
+function fmtMin(m){ const t=Math.max(0,Math.round(m*60)); return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`; }
 /* ---------- la roue des signes : appuie, glisse vers un signe, relâche ---------- */
 const SW={open:false,sticky:false,sel:-1,ox:0,oy:0,ax:0,ay:0,mode:''};
 function swBuild(){
@@ -3429,12 +3470,20 @@ function swSel(i){ if(SW.sel===i) return; SW.sel=i; $('#signWheel').querySelecto
 function swOpen(mode,x,y){ if(S.mode!=='play'||SW.open) return; SW.open=true; SW.sticky=false; SW.mode=mode; SW.ox=x||0; SW.oy=y||0; SW.ax=SW.ay=0; swSel(-1); $('#signWheel').hidden=false; }
 function swClose(){ SW.open=false; SW.sticky=false; $('#signWheel').hidden=true; swSel(-1); }
 function swAim(dx,dy){ if(Math.hypot(dx,dy)<26){ return; } const N=SIGNS.length; let a=Math.atan2(dy,dx)+Math.PI/2; a=(a%(Math.PI*2)+Math.PI*2)%(Math.PI*2); swSel(Math.round(a/(Math.PI*2)*N)%N); }
-function swRelease(){ const i=SW.sel; if(i>=0){ swClose(); doSign(SIGNS[i].id); } else if(SW.mode==='touch'||(SW.mode==='kb'&&document.pointerLockElement!==canvas)) SW.sticky=true; else swClose(); }
+function swRelease(){ const i=SW.sel; if(i>=0){ swClose(); doSign(SIGNS[i].id); } else if(SW.mode==='touch'||SW.mode==='mouse'||(SW.mode==='kb'&&document.pointerLockElement!==canvas)) SW.sticky=true; else swClose(); }
 swBuild();
+{ const b=$('#bTalk');
+  b.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); if(SW.open){ swClose(); return; } swOpen('mouse',e.clientX,e.clientY); try{ b.setPointerCapture(e.pointerId); }catch(err){} });
+  b.addEventListener('pointermove',e=>{ if(SW.open&&!SW.sticky&&SW.mode==='mouse') swAim(e.clientX-SW.ox,e.clientY-SW.oy); });
+  b.addEventListener('pointerup',()=>{ if(SW.open&&!SW.sticky&&SW.mode==='mouse') swRelease(); }); }
+// souris capturée (en jeu) : bouton du milieu maintenu = la roue, la souris vise, relâcher = signe
+canvas.addEventListener('mousedown',e=>{ if(e.button===1 && document.pointerLockElement===canvas && S.mode==='play'){ e.preventDefault(); swOpen('kb'); } });
+addEventListener('mouseup',e=>{ if(e.button===1 && SW.open && SW.mode==='kb') swRelease(); });
+$('#assistInfo').addEventListener('pointerdown',e=>{ if(e.target.closest('#assistOk')){ e.preventDefault(); e.stopPropagation(); doSign('ok'); } });
 for(const [id,sg] of [['#rOk','ok'],['#rNo','notok']]) $(id).addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); doSign(sg); });
 
 function lampLit(){ return S.lampSig>0 ? ((S.lampSig*9)|0)%2===0 : S.lamp!=='off'; }
-Object.assign(H,{budReply:$('#budReply'),myCap:$('#myCap'), budSign:$('#budSign'), budChip:$('#budChip'), budEye:$('#budEye')});
+Object.assign(H,{assistInfo:$('#assistInfo'),budReply:$('#budReply'),myCap:$('#myCap'), budSign:$('#budSign'), budChip:$('#budChip'), budEye:$('#budEye')});
 
 // Téléphone : plein écran et paysage dès la première touche (le navigateur l'exige d'un geste de l'utilisateur)
 function goFull(){
