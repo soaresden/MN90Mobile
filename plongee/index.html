@@ -394,6 +394,37 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
 .toast{font-size:18px;line-height:1.2}
 #signWheel .sw-t{font-size:14px;font-weight:600}
 @media (pointer:coarse) and (orientation:landscape) and (max-height:520px){ #gearSum div{font-size:15px} #gearInfo span{font-size:16px} .toast{font-size:16px} }
+
+#compass{position:absolute;left:50%;top:calc(8px + env(safe-area-inset-top,0px));transform:translateX(-50%);width:min(380px,calc(100vw - 420px));min-width:240px;height:34px;overflow:hidden;background:rgba(1,12,18,.55);border:2px solid var(--line);box-shadow:3px 3px 0 #000;pointer-events:none;--ppd:3px}
+#cmpStrip{position:absolute;top:0;left:0;height:22px;width:calc(var(--ppd)*1080);background:repeating-linear-gradient(90deg,rgba(207,239,255,.7) 0 2px,transparent 2px calc(var(--ppd)*15)) 0 0/calc(var(--ppd)*15) 7px no-repeat repeat-x;background-repeat:repeat-x;will-change:transform}
+#cmpStrip span{position:absolute;top:7px;transform:translateX(-50%);font-family:var(--f-read);font-weight:700;font-size:14px;line-height:1;color:#dff6ff}
+#cmpStrip span.c{color:var(--sand);font-size:15px} #cmpStrip span.n{color:var(--coral);font-size:16px}
+#cmpStrip span.d{font-weight:500;font-size:11px;color:var(--dim);top:9px}
+#cmpMk{position:absolute;left:50%;top:0;width:0;height:0;margin-left:-6px;border:6px solid transparent;border-top:7px solid var(--lagoon)}
+#cmpDeg{position:absolute;left:50%;bottom:1px;transform:translateX(-50%);font-family:var(--f-read);font-size:13px;font-weight:700;color:var(--lagoon);background:rgba(1,12,18,.9);padding:0 5px;line-height:1.05}
+#compass i{position:absolute;top:19px;width:16px;height:14px;margin-left:-8px;display:flex;justify-content:center}
+#compass i svg.ico{width:14px;height:14px}
+#cmpExit{color:var(--sand)} #cmpBud{color:#9be7c4}
+#compass i.edge{opacity:.45}
+#compass{pointer-events:auto;cursor:pointer}
+#cmpMode{position:absolute;right:3px;bottom:1px;font-family:var(--f-read);font-size:9px;font-weight:700;color:var(--dim);letter-spacing:.06em}
+#cmpPois i.poi{top:19px;color:#dff6ff}
+#cmpPois i.buoy.r{color:#ff6b5a} #cmpPois i.buoy.y{color:#ffd84a} #cmpPois i.buoy.w{color:#f4f4f4} #cmpPois i.buoy.o{color:#ff9d3a}
+#cmpPois i.wreck{color:#c9d6de}
+#cmpInfo{position:absolute;left:50%;top:calc(46px + env(safe-area-inset-top,0px));transform:translateX(-50%);font-family:var(--f-read);font-weight:600;font-size:15px;color:#dff6ff;background:rgba(1,12,18,.75);padding:1px 8px;white-space:nowrap;pointer-events:none}
+#toasts{top:calc(72px + env(safe-area-inset-top,0px))!important}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){ #cmpInfo{top:calc(36px + env(safe-area-inset-top,0px));font-size:13px} #toasts,.touch #toasts{top:calc(58px + env(safe-area-inset-top,0px))!important} }
+#toasts{top:calc(50px + env(safe-area-inset-top,0px))!important}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){ #compass{top:calc(4px + env(safe-area-inset-top,0px));width:min(300px,calc(100vw - 400px));height:30px} #toasts,.touch #toasts{top:calc(40px + env(safe-area-inset-top,0px))!important} #budSign{top:calc(26% + env(safe-area-inset-top,0px))} }
+
+#budReply{position:absolute;left:50%;top:calc(17% + 52px + env(safe-area-inset-top,0px));transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto;z-index:4}
+#budReply button{display:flex;align-items:center;gap:6px;font-family:var(--f-read);font-weight:700;font-size:18px;text-transform:none;letter-spacing:0;padding:6px 12px;touch-action:none}
+#budReply button svg.ico{width:24px;height:24px}
+#budReply #rOk{border-color:var(--lagoon);animation:pulse 1s ease-in-out infinite alternate} #budReply #rNo{border-color:#ff8a5a}
+#budReply kbd{font-size:11px;padding:0 4px}
+.touch #budReply kbd{display:none}
+@keyframes pulse{to{box-shadow:0 0 12px var(--lagoon),3px 3px 0 #000}}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){ #budReply{top:calc(26% + 44px + env(safe-area-inset-top,0px))} #budReply button{font-size:16px;padding:5px 10px} }
 #mn90Back{color:var(--dim);font-size:18px;text-decoration:none;align-self:flex-start}
 #mn90Back:hover{color:var(--lagoon)}
 </style>
@@ -437,6 +468,8 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
       <symbol id="g-cold3" viewBox="0 0 24 24"><path d="M10 3v14M4 6l12 8M16 6 4 14"/><text x="17" y="23" font-size="10" font-weight="700" fill="currentColor" stroke="none">3</text></symbol>
       <symbol id="i-o2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><text x="12" y="15.5" text-anchor="middle" font-size="9.5" font-weight="700" fill="currentColor" stroke="none">O₂</text></symbol>
       <symbol id="i-snow" viewBox="0 0 24 24"><path d="M12 2v20M3.3 7l17.4 10M3.3 17 20.7 7M9.5 4 12 6.5 14.5 4M9.5 20l2.5-2.5 2.5 2.5"/></symbol>
+      <symbol id="i-buoy" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M12 13v8M8 21h8"/></symbol>
+      <symbol id="i-wreck" viewBox="0 0 24 24"><path d="M12 6v15M7 10h10M5 15a7 7 0 0 0 14 0"/><circle cx="12" cy="4.5" r="1.8"/></symbol>
       <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
       <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12zM4 4l16 16"/></symbol>
       <symbol id="i-buddy" viewBox="0 0 24 24"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM16 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM3 20c0-3 2.2-5 5-5s5 2 5 5M11 20c0-3 2.2-5 5-5s5 2 5 5"/></symbol>
@@ -482,8 +515,8 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
     <div id="inflator" aria-label="Gilet stabilisateur">
       <div class="bcd"><svg id="bcdSvg" viewBox="0 0 64 44" aria-hidden="true"><path class="v-strap" d="M17 7 L27 4 M47 7 L37 4 M12 36 H52"/><ellipse id="bcdWL" class="v-wing" cx="17" cy="22" rx="3" ry="15"/><ellipse id="bcdWR" class="v-wing" cx="47" cy="22" rx="3" ry="15"/><rect class="v-tank" x="27" y="3" width="10" height="36" rx="4"/></svg><div class="bcd-txt"><b id="bcdL">0 L</b><b id="bcdNet">↓</b></div></div>
       <button type="button" id="bInfl" aria-label="Gonfler la stab" title="Gonfler"><svg class="ico" aria-hidden="true"><use href="#i-infl"/></svg><kbd>ESPACE</kbd></button>
-      <button type="button" id="bPurge" aria-label="Purger la stab" title="Purger"><svg class="ico" aria-hidden="true"><use href="#i-purge"/></svg><kbd>P</kbd></button>
-      <div class="acc"><button type="button" id="bSrc" aria-label="Pony" title="Pony"><svg class="ico" aria-hidden="true"><use href="#i-pony"/></svg><kbd>X</kbd></button><button type="button" id="bFlash" aria-label="Flash" title="Flash"><svg class="ico" aria-hidden="true"><use href="#i-flash"/></svg><kbd>B</kbd></button><button type="button" id="bLamp" aria-label="Lampe" title="Lampe"><svg class="ico" aria-hidden="true"><use href="#i-lamp"/></svg><kbd>F</kbd></button></div>
+      <button type="button" id="bPurge" aria-label="Purger la stab" title="Purger"><svg class="ico" aria-hidden="true"><use href="#i-purge"/></svg><kbd>C</kbd></button>
+      <div class="acc"><button type="button" id="bSrc" aria-label="Pony" title="Pony"><svg class="ico" aria-hidden="true"><use href="#i-pony"/></svg><kbd>X</kbd></button><button type="button" id="bFlash" aria-label="Flash" title="Flash"><svg class="ico" aria-hidden="true"><use href="#i-flash"/></svg><kbd>B</kbd></button><button type="button" id="bLamp" aria-label="Lampe" title="Lampe"><svg class="ico" aria-hidden="true"><use href="#i-lamp"/></svg><kbd>CLIC</kbd></button></div>
       <div class="acc-txt"><span id="accSrc">Respire : bloc</span> · <span id="accLamp">Lampe : éteinte</span> · <span id="accFlash">Flash : off</span></div>
     </div>
     <div class="panel" id="side"></div>
@@ -492,8 +525,11 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
     <div id="scanBox" hidden><span class="sl" id="scanLabel"></span><span class="sp"><i id="scanProg"></i></span></div>
     <div id="lockhint" hidden>Clique sur la vue pour diriger le regard</div>
     <div class="panel" id="prompt" hidden></div>
+    <div id="compass" aria-hidden="true"><div id="cmpStrip"></div><div id="cmpMk"></div><b id="cmpDeg">0°</b><span id="cmpMode"></span><div id="cmpPois"></div><i id="cmpExit"><svg class="ico"><use href="#i-flag"/></svg></i><i id="cmpBud"><svg class="ico"><use href="#i-buddy"/></svg></i></div>
+    <div id="cmpInfo" hidden></div>
     <div id="toasts" aria-live="polite"></div>
     <div class="panel" id="budSign" hidden></div>
+    <div id="budReply" hidden><button type="button" id="rOk"><svg class="ico" aria-hidden="true"><use href="#g-ok"/></svg><span>Ça va</span><kbd>1</kbd></button><button type="button" id="rNo"><svg class="ico" aria-hidden="true"><use href="#g-notok"/></svg><span>Ça va pas</span><kbd>2</kbd></button></div>
     <div class="panel" id="myCap" hidden></div>
   </div>
   <div id="signWheel" hidden></div>
@@ -566,7 +602,7 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
       </div>
       <details class="ctrl-det"><summary>Commandes</summary>
       <div class="ctrls">
-        <div class="panel"><h3>CLAVIER + SOURIS</h3><p>ZQSD / WASD palmer · Maj palmage rapide · Espace sauter, puis gonfler la stab · P purger · C palmer vers le bas · X pony · B flash · R ou clic maintenu scanner · E action · F lampe · M écran de l'ordi · V visibilité · Tab carnet</p></div>
+        <div class="panel"><h3>CLAVIER + SOURIS</h3><p>ZQSD / WASD palmer · Maj palmage rapide · Espace sauter, puis gonfler la stab · C ou clic droit purger · Ctrl palmer vers le bas · clic ou F lampe · Q coup de lampe · R maintenu scanner · T gestes (ou 1 à 0) · K boussole carte / cap · E action · M écran de l'ordi · V visibilité · Tab carnet</p></div>
         <div class="panel"><h3>MANETTE PLAYSTATION</h3><p>Sticks palmer / regarder · L3 palmage rapide · R2 / L2 palmer haut / bas · ▲ gonfler · ▼ purger · ◀ pony · ▶ flash · R1 scanner · L1 écran de l'ordi · ✕ action · □ lampe · △ carnet</p></div>
         <div class="panel"><h3>TACTILE</h3><p>Pouce gauche nager · glisser à droite pour regarder · boutons à l'écran</p></div>
       </div>
@@ -1487,8 +1523,9 @@ function buildRoussay(){
     ['row',1005,320,[.25,.25,.4]],['row',290,780,[.3,.6,.5]],['boat',965,505,{len:3.5,c:[.12,.12,.16]}],['boat',705,540,{len:4,c:[.9,.92,.95]}],
     ['speedboat',865,560],['chest',375,735],['chest',435,730],['pipe',575,790],['pipe',625,795],['pipe',690,780],['pipe',720,745]];
   const ENTRY={car:'cars', boat:'boats', row:'boats', chest:'chests', pipe:'pipes'};
+  LV.pois=R_BUOYS.map((b,i)=>{ const [x,z]=rp(b[0],b[1]); return {x,z,k:'buoy',c:b[3],lbl:`Bouée ${i+1} · ${b[2]} m`}; });
   const DARK=[.08,.1,.12], WHEEL=[.1,.1,.1];
-  const wreckSpots={};
+  const wreckSpots={}; const poiSeen={};
   for(const [type,px,py,arg] of WRECKS){
     const [x,z]=rp(px,py);
     const gx=heightR(x+1,z)-heightR(x-1,z), gz=heightR(x,z+1)-heightR(x,z-1);
@@ -1559,6 +1596,7 @@ function buildRoussay(){
     const id=ENTRY[type]||type;
     flora.push({sp:id, pos:new V3(x,y+top*.6,z), range:BIG[id]});
     if(!wreckSpots[type]) wreckSpots[type]=new V3(x,y,z);
+    { const id=ENTRY[type]||type; if(!poiSeen[id] && SP[id]){ poiSeen[id]=1; LV.pois.push({x,z,k:'wreck',lbl:SP[id].name.replace(/\s*\(.*\)/,'')}); } }
   }
   // Blocs de granit, éponges, herbiers
   const flat=(x,z)=>Math.abs(heightR(x+1.2,z)-heightR(x-1.2,z))+Math.abs(heightR(x,z+1.2)-heightR(x,z-1.2))<1.8;
@@ -1726,7 +1764,8 @@ function mn90(dmax,tmin,fo2){
 }
 // --- flottabilité : néoprène et gilet obéissent à Boyle, le bloc s'allège en se vidant ---
 const suitV=d=>SUITS[GEAR.suit].v*1.013/pAmb(d);
-const bcdV=d=>Math.min(18, DV.bcd/pAmb(d));
+const BCD_MAX=16;   // volume maximal d'une stab taille M ; au-delà la soupape de surpression évacue
+const bcdV=d=>Math.min(BCD_MAX, DV.bcd/pAmb(d));
 const gasKg=()=>(DV.main*GEAR.tank + (hasPony()?DV.pony*6:0))*.00125;
 function netBuoy(d){ return DV.K + suitV(d) + bcdV(d) - gasKg(); }
 function leadKg(){ return Math.round(SUITS[GEAR.suit].v + (LV&&LV.fresh?0:2) + (GEAR.tank===15?-1:0) + 1); }
@@ -1734,14 +1773,14 @@ function startDiveGear(full){
   if(full){ DV.main=200; DV.pony=hasPony()?200:0; }
   DV.src='main'; DV.bcd=6; DV.flash=false; DV.vb=0; try{ budReset(); }catch(e){}
   DV.K = -1.2 - SUITS[GEAR.suit].v + (200*GEAR.tank + (hasPony()?200*6:0))*.00125; // lesté pour être légèrement négatif, gilet vide et blocs pleins
-  DV.mn=null; DV.diveT=0; DV.maxD=0; DV.inDive=false; DV.surfT=0; DV.plan=null; DV.stopDone={}; DV.safety=0; DV.omitT=0; DV.oxT=0; DV.narc=0; DV.fastT=0; DV.lowTold=false; DV.outTold=false;
+  DV.mn=null; DV.diveT=0; DV.maxD=0; DV.inDive=false; DV.surfT=0; DV.plan=null; DV.stopDone={}; DV.safety=0; DV.omitT=0; DV.oxT=0; DV.narc=0; DV.fastT=0; DV.rapid=null; DV.proc=null; DV.lowTold=false; DV.outTold=false;
 }
 function refillTanks(){ DV.main=200; if(hasPony()) DV.pony=200; DV.src='main'; try{ BUD.bar=200; BUD.half=BUD.res=false; BUD.share=false; }catch(e){} }
 function desat(hours){ tissueStep(DV.t,1.013,.7902,hours*60); DV.cns=(DV.cns||0)*Math.pow(.5,hours*60/90); }
 const CNS_T=[[.5,720],[.6,720],[.7,570],[.8,450],[.9,360],[1,300],[1.1,240],[1.2,210],[1.3,180],[1.4,150],[1.5,120],[1.6,45]];
 function cnsLimit(p){ if(p<.5) return 0; if(p>=1.6) return 45/(1+(p-1.6)*10); for(let i=1;i<CNS_T.length;i++){ if(p<=CNS_T[i][0]){ const [a,ta]=CNS_T[i-1],[b,tb]=CNS_T[i]; return lerp(ta,tb,(p-a)/(b-a)); } } return 45; }
 function curBar(){ return DV.src==='pony' ? DV.pony : DV.src==='buddy' ? BUD.bar : DV.main; }
-function inflate(dt,d){ if(DV.main<=1) return; const L=1.3*pAmb(d)*dt; DV.bcd=Math.min(18*pAmb(d),DV.bcd+L); DV.main=Math.max(0,DV.main-L/GEAR.tank); if(!DV.inflSnd||wt-DV.inflSnd>.28){ DV.inflSnd=wt; sfx.inflateSnd(); } }
+function inflate(dt,d){ if(DV.main<=1) return; const L=1.3*pAmb(d)*dt; DV.bcd+=L; DV.main=Math.max(0,DV.main-L/GEAR.tank); if(!DV.inflSnd||wt-DV.inflSnd>.28){ DV.inflSnd=wt; sfx.inflateSnd(); } }
 function purge(dt,d){ if(DV.bcd<=0) return; DV.bcd=Math.max(0,DV.bcd-1.5*pAmb(d)*dt); pbPurge(); if(!DV.purgeSnd||wt-DV.purgeSnd>.38){ DV.purgeSnd=wt; sfx.purgeSnd(); } }
 function switchSrc(){
   if(DV.src==='buddy'){ DV.src='main'; BUD.share=false; tone(500,.06,'square',.04); return; }
@@ -1775,7 +1814,7 @@ function diveTick(dt){
   }
   // vitesse de remontée (m/min de plongée)
   const vy=(P.y-DV.lastY)/Math.max(dt,1e-3); DV.lastY=P.y;
-  DV.asc = under ? vy*60/DIVE_X : 0;
+  DV.asc = under ? vy*30 : 0;   // 0,5 m/s à l'écran = 15 m/min : une stab trop gonflée déclenche l'alarme
   // narcose (pression partielle d'azote) et toxicité de l'oxygène
   const pn2=pamb*fn2;
   DV.narc=lerp(DV.narc, clamp((pn2-3.2)/2.2,0,1), Math.min(1,dt*.8));
@@ -1849,8 +1888,11 @@ function diveRules(dt,d){
   // narcose : effets et pensées parasites
   if(DV.narc>.12){ DV.narcT-=dt; if(DV.narcT<=0){ DV.narcT=R(18,30); toast(NARC_MSG[(rand()*NARC_MSG.length)|0],'warn'); } }
   // remontée trop rapide (> 15 m/min jusqu'au 1er palier, > 6 m/min entre paliers selon MN90 ; on tolère jusqu'à 17)
-  if(DV.asc>17 && d>2){ DV.fastT+=dt; if(DV.fastT>.6 && !S.warned.fast){ S.warned.fast=true; toast(`Vitesse de remontée ${Math.round(DV.asc)} m/min : ralentis (15 m/min max) ! Purge ton gilet.`,'bad'); sfx.warn(); } if(DV.asc>25) DV.fastDeep=Math.max(DV.fastDeep,d); }
+  if(DV.asc>17 && d>1){ DV.fastT+=dt; if(DV.fastT>.6 && !S.warned.fast){ S.warned.fast=true; toast(`Vitesse de remontée ${Math.round(DV.asc)} m/min : ralentis (15 m/min max) ! Purge ton gilet.`,'bad'); sfx.warn(); } }
   else { DV.fastT=Math.max(0,DV.fastT-dt); if(DV.fastT<=0) S.warned.fast=false; }
+  // une remontée rapide se mesure d'où elle part jusqu'où elle s'arrête
+  if(DV.asc>17 && under){ if(!DV.rapid) DV.rapid={from:d+DV.asc/30*.6, peak:0}; DV.rapid.peak=Math.max(DV.rapid.peak,DV.asc); DV.rapid.to=d; }
+  else if(DV.rapid && under && DV.asc<6){ DV.rapid=null; }
   // plafond : remonter au-dessus d'un palier obligatoire
   const owed = DV.plan && DV.plan.length;
   if(owed && d < DV.ceil-1 && under){ if(!S.warned.ceil){ S.warned.ceil=true; toast(`Plafond à ${DV.ceil} m : redescends faire ton palier !`,'bad'); sfx.warn(); } } else S.warned.ceil=false;
@@ -1860,9 +1902,16 @@ function diveRules(dt,d){
     if(!S.warned.omit){ S.warned.omit=true; toast("Paliers non faits ! Redescends tout de suite à la profondeur du palier.",'bad'); sfx.warn(); }
     if(DV.omitT>3){ die("Accident de désaturation : paliers obligatoires non effectués. Évacuation sous oxygène vers le caisson hyperbare."); return; }
   } else if(under){ DV.omitT=0; S.warned.omit=false; }
-  // remontée explosive depuis le fond
-  if(!under && DV.fastDeep>12){ const fd=DV.fastDeep; DV.fastDeep=0; die(`Remontée explosive depuis ${Math.round(fd)} m : surpression pulmonaire et accident de décompression. Direction le caisson.`); return; }
-  if(under && DV.asc<5) DV.fastDeep=0;
+  // arrivée en surface après une remontée rapide : c'est entre 10 m et la surface que le volume double
+  if(!under && DV.rapid && DV.inDive){ const r=DV.rapid; DV.rapid=null;
+    if(r.from>=5 && r.peak>25){ die(`Remontée explosive depuis ${Math.round(r.from)} m (${Math.round(r.peak)} m/min) : surpression pulmonaire, accident de décompression. Oxygène et caisson.`); return; }
+    if(r.from>=5){ DV.proc={t:0, half:Math.max(3,Math.round(DV.maxD/2)), stop:0}; toast(`Remontée rapide ! Procédure MN90 : redescends à ${DV.proc.half} m dans les 3 min, palier de 5 min.`,'bad'); sfx.warn(); sfx.cbeep&&sfx.cbeep(4,.1); } }
+  if(DV.proc){ const pr=DV.proc, dmn=dt*DIVE_X/60;
+    if(d>=pr.half-1.5){ pr.stop+=dmn; if(pr.stop>=5){ DV.proc=null; toast('Procédure faite : remonte à 15 m/min et fais tes paliers.'); sfx.cbeep&&sfx.cbeep(2,.1); } }
+    else if(!under){ pr.t+=dmn; if(pr.t>3 || pr.stop>0){ DV.proc=null; die("Accident de décompression après une remontée rapide : fourmillements, douleurs articulaires. Oxygène et caisson."); return; } } }
+  // en surface : les tissus encore trop chargés d'azote font des bulles
+  if(!under && DV.inDive && !DV.proc){ let g=0; for(let i=0;i<16;i++){ const M0=ZHL[i][1]+1.013/ZHL[i][2]; g=Math.max(g,(DV.t[i]-1.013)/(M0-1.013)); }
+    if(g>1.1){ die("Accident de décompression : tes tissus étaient trop chargés en azote pour sortir maintenant. Oxygène et caisson."); return; } }
 }
 
 const flashL=new THREE.PointLight(0xffffff,0,14,1.5); flashL.position.set(.3,.2,.3); camera.add(flashL);
@@ -2049,7 +2098,7 @@ function updateHUD(){
   $('#bSrc').classList.toggle('on',DV.src!=='main'); $('#bFlash').classList.toggle('on',DV.flash); $('#bLamp').classList.toggle('on',S.lamp!=='off'); $('#bLamp').classList.toggle('red',S.lamp==='red');
   $('#wristInfo').className='panel '+hc;
   H.comp.classList.toggle('deep', d>lim); H.comp.classList.toggle('narc', DV.narc>.15); H.comp.classList.toggle('fast', DV.asc>15);
-  { const bv=bcdV(d), f=clamp(bv/12,0,1), rx=(3+8*f).toFixed(1); if(cache.bw!==rx){ cache.bw=rx; for(const w of H.bcdW){ w.setAttribute('rx',rx); w.style.fillOpacity=(.12+.7*f).toFixed(2); } } setText(H.bcdL,'bl2',fr(bv)+' L'); }
+  { const bv=bcdV(d), f=clamp(bv/BCD_MAX,0,1), rx=(3+8*f).toFixed(1); if(cache.bw!==rx){ cache.bw=rx; for(const w of H.bcdW){ w.setAttribute('rx',rx); w.style.fillOpacity=(.12+.7*f).toFixed(2); } } setText(H.bcdL,'bl2',bv>=BCD_MAX-.05?'MAX':fr(bv)+' L'); }
   const nb=GEAR.bcd==='real'?netBuoy(d):0;
   setText(H.bcdNet,'net', GEAR.bcd!=='real' ? 'auto' : Math.abs(nb)<.6 ? '= 0' : nb>0 ? `▲ ${fr(nb)}` : `▼ ${fr(-nb)}`);
   { const nc=GEAR.bcd!=='real'||Math.abs(nb)<.6?'eq':nb>0?'upw':'dnw'; if(cache.nc!==nc){ cache.nc=nc; H.bcdNet.className=nc; } }
@@ -2246,7 +2295,7 @@ function showWin(){
 }
 
 /* ================= entrées ================= */
-const keys=new Set(); let mouseScan=false;
+const keys=new Set(); let mouseScan=false, mousePurge=false;
 function lockPointer(){ if(isTouch) return; try{ const p=canvas.requestPointerLock&&canvas.requestPointerLock(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
 addEventListener('keydown',e=>{
   lastInput='kb';
@@ -2263,6 +2312,7 @@ addEventListener('keydown',e=>{
     else if(e.code==='KeyX') switchSrc();
     else if(e.code==='KeyB') toggleFlash();
     else if(e.code==='KeyT') swOpen('kb');
+    else if(e.code==='KeyK') cmpToggle();
     else if(e.code==='KeyQ') doSign('lamp');
     else if(e.code==='Escape'&&SW.open) swClose();
     else { const di=['Digit1','Digit2','Digit3','Digit4','Digit5','Digit6','Digit7','Digit8','Digit9','Digit0','Minus','Equal'].indexOf(e.code); if(di>=0) doSign(SIGNS[di].id); }
@@ -2284,12 +2334,13 @@ addEventListener('keydown',e=>{
   }
 });
 addEventListener('keyup',e=>{ keys.delete(e.code); if(e.code==='KeyT'&&SW.open&&SW.mode==='kb') swRelease(); });
-addEventListener('blur',()=>{ keys.clear(); mouseScan=false; });
+addEventListener('blur',()=>{ keys.clear(); mouseScan=false; mousePurge=false; });
 canvas.addEventListener('click',()=>{ if(S.mode==='play' && document.pointerLockElement!==canvas) lockPointer(); });
 let drag=null;
-canvas.addEventListener('mousedown',e=>{ if(document.pointerLockElement===canvas){ if(e.button===0||e.button===2) mouseScan=true; } else drag={x:e.clientX,y:e.clientY}; });
+// clic gauche : lampe · clic droit (maintenu) : purge
+canvas.addEventListener('mousedown',e=>{ if(document.pointerLockElement===canvas){ if(e.button===0 && S.mode==='play') cycleLamp(); else if(e.button===2) mousePurge=true; } else drag={x:e.clientX,y:e.clientY}; });
 canvas.addEventListener('contextmenu',e=>e.preventDefault());
-addEventListener('mouseup',()=>{ drag=null; mouseScan=false; });
+addEventListener('mouseup',e=>{ drag=null; mouseScan=false; if(e.button===2) mousePurge=false; });
 addEventListener('mousemove',e=>{
   if(S.mode!=='play') return;
   if(SW.open&&SW.mode==='kb'&&document.pointerLockElement===canvas){ SW.ax+=e.movementX; SW.ay+=e.movementY; const l=Math.hypot(SW.ax,SW.ay); if(l>90){ SW.ax*=90/l; SW.ay*=90/l; } swAim(SW.ax,SW.ay); }
@@ -2352,7 +2403,7 @@ function pollPad(dt){
   if(pad.mx||pad.my||pad.lx||pad.ly||gp.buttons.some(b=>b.pressed)){ if(lastInput!=='pad'){ lastInput='pad'; if(S.mode==='station') renderStation(); if(S.mode==='carnet') renderCarnet(); } }
   if(S.mode==='play'){
     if(btn(11)){ if(!SW.open) swOpen('pad'); swAim(pad.lx*60,pad.ly*60); } else if(SW.open&&SW.mode==='pad') swRelease();
-    if(pressed(0)) interact(); if(pressed(3)||pressed(9)) openCarnet(); if(pressed(2)) cycleLamp(); if(pressed(14)) switchSrc(); if(pressed(15)) toggleFlash(); if(pressed(4)) cycleWatch();
+    if(pressed(0)){ if(BUD.on&&BUD.wait>0) doSign('ok'); else interact(); } if(pressed(3)||pressed(9)) openCarnet(); if(pressed(2)) cycleLamp(); if(pressed(14)) switchSrc(); if(pressed(15)) toggleFlash(); if(pressed(4)) cycleWatch();
   } else if(S.mode==='station'){
     padRepeat-=dt; let d=0;
     if(pressed(12)) d=-1; else if(pressed(13)) d=1; else if(Math.abs(pad.my)>.6&&padRepeat<=0){ d=pad.my<0?-1:1; padRepeat=.25; }
@@ -2713,7 +2764,7 @@ function updatePlayer(dt){
   if(keys.has('KeyA')||keys.has('ArrowLeft')) mx-=1;
   if(keys.has('KeyD')||keys.has('ArrowRight')) mx+=1;
   if(keys.has('Space') && GEAR.bcd!=='real') my+=1;   // gilet assisté : Espace palme vers le haut
-  if(keys.has('KeyC')||keys.has('ControlLeft')||keys.has('ControlRight')) my-=1;
+  if(keys.has('ControlLeft')||keys.has('ControlRight')) my-=1;
   S.sprint = keys.has('ShiftLeft')||keys.has('ShiftRight')||pad.sprint;
   mx+=pad.mx+touch.jx; mz-=pad.my+touch.jy; my+=pad.up-pad.down+(touch.up?1:0)-(touch.down?1:0);
   if(!SW.open){ yaw-=pad.lx*2.6*dt; pitch=clamp(pitch-pad.ly*2*dt,-1.45,1.45); }
@@ -2724,7 +2775,9 @@ function updatePlayer(dt){
   // gilet : gonfleur (G), purge (P) ; la flottabilité suit la loi de Boyle
   { const dd=Math.max(0,-P.y);
     if(keys.has('KeyG')||(keys.has('Space')&&GEAR.bcd==='real')||pad.infl||touch.infl) inflate(dt,dd);
-    if(keys.has('KeyP')||pad.purge||touch.purge) purge(dt,dd);
+    if(keys.has('KeyC')||keys.has('KeyP')||mousePurge||pad.purge||touch.purge) purge(dt,dd);
+    // soupape de surpression : la stab pleine (ou l'air qui se dilate à la remontée) s'évacue
+    { const cap=BCD_MAX*pAmb(dd); if(DV.bcd>cap){ DV.bcd=cap; if(!DV.opvT||wt-DV.opvT>.45){ DV.opvT=wt; pbPurge(); sfx.purgeSnd(); } } }
     // la flottabilité est une force : ~170 kg à mettre en mouvement (plongeur, bloc, eau entraînée), freinés par la traînée.
     // 1 kg de lest en trop : on coule à ~0,3 m/s ; 5 kg : ~0,7 m/s.
     if(GEAR.bcd==='real' && P.y<.2){ const F=netBuoy(dd)*9.81; DV.vb+=(F-95*DV.vb*Math.abs(DV.vb))/170*dt; DV.vb=clamp(DV.vb,-1.4,1.4); } else DV.vb=0; }
@@ -2808,7 +2861,7 @@ function frame(){
   pbUpdate(dt);
   if((S.mode==='gear')!==cache.hiRes){ cache.hiRes=S.mode==='gear'; resize(); }
   if(S.lampSig>0) S.lampSig-=dt;
-  if(S.mode!=='title'){ if((GEAR.buddy==='yes')!==BUD.on || (BUD.on&&BUD.site!==LV.id)) budEnsure(); updateHands(dt); }
+  if(S.mode!=='title'){ if((GEAR.buddy==='yes')!==BUD.on || (BUD.on&&BUD.site!==LV.id)) budEnsure(); updateHands(dt); updateCompass(); }
   if(BUD.m) BUD.m.g.visible = S.mode!=='title'&&S.mode!=='gear';
   if(S.mode!=='play'&&SW.open) swClose();
   postMat.uniforms.uNarc.value = S.mode==='play' ? DV.narc : 0;
@@ -2817,7 +2870,7 @@ function frame(){
   updateWorld(dt);
   if(S.mode==='play'){
     updateSurvival(dt);
-    if(S.mode==='play') updateScan(dt, keys.has('KeyR')||mouseScan||pad.scan||touch.scan);
+    if(S.mode==='play') updateScan(dt, keys.has('KeyR')||pad.scan||touch.scan);
     if(S.time-lastAuto>20){ lastAuto=S.time; save(); }
   } else H.scanBox.hidden=true;
   if(cardTimer>0){ cardTimer-=dt; if(cardTimer<=0) H.card.hidden=true; }
@@ -3110,7 +3163,7 @@ const SG={steps:[],i:0,t:0,cap:'',id:''};
 const BUD={on:false, site:null, m:null, pos:new V3(0,-1,0), vel:new V3(), yaw:0, bar:200, place:true,
   att:1, distrT:22, distrDur:0, look:new V3(), q:{steps:[],i:0,t:0,cap:''}, queue:[], gap:0, sayId:'',
   pending:null, react:0, askT:60, asking:0, askLamp:false, wait:0, tries:0, front:0, stopT:0, goT:0, goDir:new V3(),
-  share:false, giveAir:false, half:false, res:false, kick:0, bubT:2, flashT:0, missT:0, cool:{}, pointAt:null, hand:null};
+  share:false, giveAir:false, half:false, res:false, th:0, side:1, kick:0, bubT:2, flashT:0, missT:0, cool:{}, pointAt:null, hand:null};
 // Le binôme : un vrai plongeur articulé (épaules, coudes, hanches, genoux, palmes qui fléchissent),
 // en volumes arrondis et ombrés, à la manière des beaux modèles 32 bits.
 const BG={ sph:new THREE.SphereGeometry(1,12,9), hem:new THREE.SphereGeometry(1,12,6,0,Math.PI*2,0,Math.PI/2) };
@@ -3199,7 +3252,7 @@ function budEnsure(){
   if(want && !BUD.hand){ BUD.hand=buildHand(); BUD.hand.root.scale.setScalar(1.05); scene.add(BUD.hand.root); }
   BUD.on=want; if(BUD.hand) BUD.hand.root.visible=false;
 }
-function budReset(){ BUD.bar=200; BUD.half=BUD.res=false; BUD.share=BUD.giveAir=false; BUD.queue=[]; BUD.q.steps=[]; BUD.pending=null; BUD.wait=0; BUD.tries=0; BUD.asking=0; BUD.askT=R(45,70); BUD.front=0; BUD.place=true; BUD.cool={}; }
+function budReset(){ BUD.th=yaw; BUD.side=1; BUD.bar=200; BUD.half=BUD.res=false; BUD.share=BUD.giveAir=false; BUD.queue=[]; BUD.q.steps=[]; BUD.pending=null; BUD.wait=0; BUD.tries=0; BUD.asking=0; BUD.askT=R(45,70); BUD.front=0; BUD.place=true; BUD.cool={}; }
 const budQ=(id,bar)=>BUD.queue.push([id,bar]);
 const budCool=(k,s)=>{ if((BUD.cool[k]||0)>S.time) return false; BUD.cool[k]=S.time+s; return true; };
 const bfwd=new V3(), bto=new V3(), bslot=new V3(), btmp=new V3();
@@ -3216,11 +3269,11 @@ function doSign(id){
   if(BUD.on){ BUD.pending=id; BUD.react=.7+SG.steps.reduce((a,s)=>a+s.d,0)*.55; }
 }
 function budHear(id){
-  BUD.att=1; BUD.distrDur=0; BUD.front=Math.max(BUD.front,5);
+  BUD.att=1; BUD.distrDur=0; BUD.front=Math.max(BUD.front,youSeeBud()?0:3);
   const answered=BUD.wait>0; BUD.wait=0;
   switch(id){
     case 'lamp': BUD.front=8; budQ('okq'); BUD.waitNext=true; break;
-    case 'ok': if(answered){ BUD.tries=0; BUD.front=1.5; } else budQ('ok'); break;
+    case 'ok': if(answered){ BUD.tries=0; BUD.front=0; } else budQ('ok'); break;
     case 'notok': BUD.front=14; budQ('okq'); budQ('up'); break;
     case 'up': budQ('ok'); BUD.front=4; break;
     case 'down': if(BUD.bar<=60){ budQ('air'); budQ('up'); } else budQ('ok'); break;
@@ -3243,17 +3296,38 @@ function updateBuddy(dt){
   const preJump = S.deck==='wait'||S.deck==='air';
   if(preJump){ bslot.set(P.x-Math.sin(yaw)*3.2,-.35,P.z-Math.cos(yaw)*3.2); if(heightAt(bslot.x,bslot.z)>-1.2) bslot.set(P.x-Math.sin(yaw)*5,-.35,P.z-Math.cos(yaw)*5); }
   else if(BUD.share || BUD.giveAir){ bslot.copy(P).addScaledVector(fwd,.85).addScaledVector(right,.25); bslot.y=P.y-.05; }
-  else if(BUD.front>0 || BUD.asking>0 || BUD.q.steps.length){ const dd=clamp(vr*.5,1.4,2.0); bslot.copy(P).addScaledVector(fwd,dd).addScaledVector(right,.35); bslot.y-=.25; }
+  else if(BUD.front>0 || BUD.asking>0 || BUD.q.steps.length){
+    // pour te parler il se met dans ton champ… puis il ne te court plus après quand tu tournes la tête
+    if(youSeeBud() && BUD.pos.distanceTo(P)<vr) bslot.copy(BUD.pos);
+    else { const dd=clamp(vr*.5,1.4,2.0); bslot.copy(P).addScaledVector(fwd,dd).addScaledVector(right,.35); bslot.y-=.25; } }
   else if(BUD.goT>0){ bslot.copy(P).addScaledVector(BUD.goDir,2.6).addScaledVector(right,.5); bslot.y=P.y; }
   else if(BUD.stopT>0){ bslot.copy(BUD.pos); }
-  else { bslot.copy(P).addScaledVector(right,1.1); bslot.x+=-Math.sin(yaw)*1.1; bslot.z+=-Math.cos(yaw)*1.1; bslot.y=P.y+.15; }
+  else {
+    // en route : à ton épaule, côté choisi, un peu en retrait, selon le sens où TU nages (pas où tu regardes)
+    const hs=Math.hypot(vel.x,vel.z), tfx=-Math.sin(BUD.th), tfz=-Math.cos(BUD.th), trx=Math.cos(BUD.th), trz=-Math.sin(BUD.th);
+    if(hs>.35) BUD.th=Math.atan2(-vel.x,-vel.z);
+    const sd=Math.min(1.6,vr*.6), dP=BUD.pos.distanceTo(P);
+    if(hs<=.35 && dP>.9 && dP<Math.min(3.2,vr*.9)){ bslot.copy(BUD.pos); }       // tu t'arrêtes : il reste où il est
+    else { bslot.set(P.x+trx*sd*BUD.side-tfx*.5, P.y+.1, P.z+trz*sd*BUD.side-tfz*.5); }
+    // il ne change de côté que s'il est déjà nettement de l'autre
+    const lat=(BUD.pos.x-P.x)*trx+(BUD.pos.z-P.z)*trz; if(lat*BUD.side<-.8) BUD.side=-BUD.side;
+  }
   bslot.y=Math.min(bslot.y,-.35); bslot.y=Math.max(bslot.y,heightAt(bslot.x,bslot.z)+.8);
   if(heightAt(bslot.x,bslot.z)>-1.1) bslot.set(P.x,Math.min(-.35,P.y),P.z);
-  if(BUD.place || BUD.pos.distanceTo(P)>28){ BUD.pos.copy(bslot); BUD.vel.set(0,0,0); BUD.place=false; }
+  if(BUD.place || (BUD.pos.distanceTo(P)>45 && !youSeeBud())){ BUD.pos.copy(bslot); BUD.vel.set(0,0,0); BUD.place=false; }
   btmp.subVectors(bslot,BUD.pos); const far=btmp.length();
-  const vmax=(S.sprint?3.6:2.4)*(BUD.giveAir?1.5:1);
-  btmp.multiplyScalar(far>.15?Math.min(vmax,far*1.4)/far:0);
-  BUD.vel.lerp(btmp,Math.min(1,dt*2.2)); BUD.pos.addScaledVector(BUD.vel,dt);
+  // même physique que toi : palmage 2 m/s max (2,4 pour t'apporter son octopus), accélération progressive,
+  // remontée ≤ 9 m/min de plongée, descente ≤ 14 m/min — pas de téléportation, pas de sprint
+  const vmax=BUD.giveAir?2.4:2.0;
+  btmp.multiplyScalar(far>.15?1.1:0); if(BUD.stopT<=0) btmp.addScaledVector(vel,.9);
+  { const l=btmp.length(); if(l>vmax) btmp.multiplyScalar(vmax/l); }
+  btmp.y=clamp(btmp.y,-.6,.33);
+  BUD.vel.lerp(btmp,Math.min(1,dt*1.5));
+  { const ox=BUD.pos.x, oz=BUD.pos.z; BUD.pos.addScaledVector(BUD.vel,dt); if(heightAt(BUD.pos.x,BUD.pos.z)>-.9){ BUD.pos.x=ox; BUD.pos.z=oz; BUD.vel.x*=-.2; BUD.vel.z*=-.2; } }
+  BUD.pos.y=Math.max(BUD.pos.y,heightAt(BUD.pos.x,BUD.pos.z)+.7);
+  // perte de binôme : la vraie procédure
+  { const lost=BUD.pos.distanceTo(P)>Math.max(6,vr*2.2) && P.y<-1.5; BUD.lostT=lost?(BUD.lostT||0)+dt:0;
+    if(BUD.lostT>8 && budCool('lost',60)) toast('Binôme perdu : stop, tour d\'horizon (lampe), puis surface.','warn'); }
   { const dP=BUD.pos.distanceTo(P); if(dP<.6){ btmp.subVectors(BUD.pos,P).normalize(); BUD.pos.addScaledVector(btmp,(.6-dP)); } }
   BUD.pos.y=Math.min(BUD.pos.y,-.3);
   // --- orientation ---
@@ -3262,13 +3336,14 @@ function updateBuddy(dt){
   if(facing){ ty=Math.atan2(-(P.x-BUD.pos.x),-(P.z-BUD.pos.z)); }
   else if(sp>.35) ty=Math.atan2(-BUD.vel.x,-BUD.vel.z);
   else if(BUD.distrDur>0) ty=Math.atan2(-(BUD.look.x-BUD.pos.x),-(BUD.look.z-BUD.pos.z));
-  else ty=yaw;
+  else if(Math.hypot(vel.x,vel.z)<.35) ty=Math.atan2(-(P.x-BUD.pos.x),-(P.z-BUD.pos.z))+.5*BUD.side;
+  else ty=BUD.th;
   let dyaw=((ty-BUD.yaw+Math.PI*3)%(Math.PI*2))-Math.PI; BUD.yaw+=dyaw*Math.min(1,dt*3);
   m.g.position.copy(BUD.pos); m.g.rotation.y=BUD.yaw;
   const upright = BUD.pos.y>-.8 ? 1.25 : clamp(BUD.vel.y*.5,-.5,.5)+(facing?.12:0);
   m.g.rotation.x+=(upright-m.g.rotation.x)*Math.min(1,dt*3);
   // battement de palmes : la hanche mène, le genou suit, la pointe de la palme fléchit en retard
-  BUD.kick+=dt*(2.4+Math.hypot(BUD.vel.x,BUD.vel.y,BUD.vel.z)*3.2); const amp=.1+clamp(sp/1.8,0,1)*.28;
+  BUD.kick+=dt*(1.5+Math.hypot(BUD.vel.x,BUD.vel.y,BUD.vel.z)*1.7); const amp=.1+clamp(sp/1.8,0,1)*.28;
   m.legs.forEach((L,i)=>{ const ph=BUD.kick+(i?Math.PI:0); L.hip.rotation.x=Math.sin(ph)*amp; L.knee.rotation.x=Math.max(0,Math.sin(ph-.9))*amp*1.6; L.tip.rotation.x=-Math.sin(ph-1.5)*amp*1.3; });
   // --- attention : de temps en temps il regarde ailleurs (un poisson, une épave) ---
   if(BUD.front>0||BUD.asking>0||BUD.share){ BUD.distrDur=0; }
@@ -3333,6 +3408,9 @@ function updateHands(dt){
   let bs='';
   if(BUD.on && BUD.q.steps.length && youSeeBud()) bs=SIGN_ICO[BUD.sayId]+'|'+(BUD.q.cap||'');
   if(cache.bs!==bs){ cache.bs=bs; H.budSign.hidden=!bs; if(bs){ const [ic,c]=bs.split('|'); const id=BUD.sayId; H.budSign.innerHTML=`<svg class="ico" aria-hidden="true"><use href="#i-buddy"/></svg><svg class="ico big" aria-hidden="true"><use href="#${ic}"/></svg><span>${id==='air'&&c?c:SIGN_LBL[id]||''}</span>`; } }
+  // il te pose une question : boutons de réponse bien visibles
+  const ask = BUD.on && S.mode==='play' && (BUD.wait>0 || (BUD.sayId==='okq' && BUD.q.steps.length>0));
+  if(cache.ask!==ask){ cache.ask=ask; H.budReply.hidden=!ask; if(ask) tone(1300,.04,'square',.03); }
   // il te regarde ? (œil) — et clignote s'il a raté ton signe
   const chip=BUD.on&&S.mode==='play' ? (BUD.missT>0?'miss':budSees()?'on':'off') : '';
   if(cache.chip!==chip){ cache.chip=chip; H.budChip.hidden=!chip; H.budChip.className='wi bud-'+chip; H.budEye.setAttribute('href',chip==='on'?'#i-eye':'#i-eyeoff'); }
@@ -3353,9 +3431,10 @@ function swClose(){ SW.open=false; SW.sticky=false; $('#signWheel').hidden=true;
 function swAim(dx,dy){ if(Math.hypot(dx,dy)<26){ return; } const N=SIGNS.length; let a=Math.atan2(dy,dx)+Math.PI/2; a=(a%(Math.PI*2)+Math.PI*2)%(Math.PI*2); swSel(Math.round(a/(Math.PI*2)*N)%N); }
 function swRelease(){ const i=SW.sel; if(i>=0){ swClose(); doSign(SIGNS[i].id); } else if(SW.mode==='touch'||(SW.mode==='kb'&&document.pointerLockElement!==canvas)) SW.sticky=true; else swClose(); }
 swBuild();
+for(const [id,sg] of [['#rOk','ok'],['#rNo','notok']]) $(id).addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); doSign(sg); });
 
 function lampLit(){ return S.lampSig>0 ? ((S.lampSig*9)|0)%2===0 : S.lamp!=='off'; }
-Object.assign(H,{myCap:$('#myCap'), budSign:$('#budSign'), budChip:$('#budChip'), budEye:$('#budEye')});
+Object.assign(H,{budReply:$('#budReply'),myCap:$('#myCap'), budSign:$('#budSign'), budChip:$('#budChip'), budEye:$('#budEye')});
 
 // Téléphone : plein écran et paysage dès la première touche (le navigateur l'exige d'un geste de l'utilisateur)
 function goFull(){
@@ -3365,6 +3444,34 @@ function goFull(){
   try{ if(d.requestFullscreen){ const r=d.requestFullscreen({navigationUI:'hide'}); if(r&&r.then) r.then(lock).catch(()=>{}); } else if(d.webkitRequestFullscreen){ d.webkitRequestFullscreen(); lock(); } }catch(e){}
 }
 for(const ev of ['touchend','click']) document.addEventListener(ev,()=>{ if(isTouch) goFull(); },true);
+/* ---------- boussole ---------- */
+(function(){ const L={0:'N',45:'NE',90:'E',135:'SE',180:'S',225:'SO',270:'O',315:'NO'}; let h='';
+  for(let a=-360;a<=720;a+=15){ const m=((a%360)+360)%360; const x=`calc(var(--ppd)*${a+360})`;
+    h+= L[m]!==undefined ? `<span class="${m===0?'n':m%90===0?'c':''}" style="left:${x}">${L[m]}</span>` : `<span class="d" style="left:${x}">${m}</span>`; }
+  $('#cmpStrip').innerHTML=h; })();
+const CMP={el:$('#compass'), strip:$('#cmpStrip'), deg:$('#cmpDeg'), exit:$('#cmpExit'), bud:$('#cmpBud'), pois:$('#cmpPois'), info:$('#cmpInfo'), mode:$('#cmpMode'), items:[]};
+let CMPMODE='map'; try{ CMPMODE=localStorage.getItem('faru-cmp')||'map'; }catch(e){}
+function cmpToggle(){ CMPMODE=CMPMODE==='map'?'cap':'map'; try{ localStorage.setItem('faru-cmp',CMPMODE); }catch(e){} cache.cmpLv=null; tone(1800,.03,'square',.03); }
+CMP.el.addEventListener('pointerdown',e=>{ e.preventDefault(); e.stopPropagation(); cmpToggle(); });
+const bearingTo=(x,z)=>((-Math.atan2(-(x-P.x),-(z-P.z))*180/Math.PI)%360+360)%360;
+function updateCompass(){
+  const hd=((-yaw*180/Math.PI)%360+360)%360, w=CMP.el.clientWidth||300, ppd=3;
+  CMP.strip.style.transform=`translateX(${(w/2-(hd+360)*ppd).toFixed(1)}px)`;
+  setText(CMP.deg,'cmpd',Math.round(hd)+'°');
+  const place=(el,b,key)=>{ let d=((b-hd+540)%360)-180; const edge=Math.abs(d)>w/2/ppd-8; d=clamp(d,-(w/2/ppd-8),w/2/ppd-8); el.style.left=(w/2+d*ppd).toFixed(0)+'px'; if(cache[key]!==edge){ cache[key]=edge; el.classList.toggle('edge',edge); } };
+  place(CMP.exit,bearingTo(LV.station.x,LV.station.z),'cmpE');
+  // points de la carte : seulement en mode « carte » ; celui qu'on vise donne son nom et sa distance
+  const key=LV.id+CMPMODE;
+  if(cache.cmpLv!==key){ cache.cmpLv=key; const L=CMPMODE==='map'?(LV.pois||[]):[];
+    CMP.pois.innerHTML=L.map(o=>`<i class="poi ${o.k} ${o.c||''}"><svg class="ico"><use href="#i-${o.k}"/></svg></i>`).join('');
+    CMP.items=[...CMP.pois.children].map((el,i)=>({el,o:L[i]})); CMP.mode.textContent=CMPMODE==='map'?'CARTE':'CAP'; }
+  let best=null, bd=7;
+  for(const it of CMP.items){ const dx=it.o.x-P.x, dz=it.o.z-P.z, dist=Math.hypot(dx,dz); let d=((bearingTo(it.o.x,it.o.z)-hd+540)%360)-180;
+    const vis=Math.abs(d)<w/2/ppd-6 && dist<90; it.el.style.display=vis?'':'none'; if(!vis) continue;
+    it.el.style.left=(w/2+d*ppd).toFixed(0)+'px'; it.el.style.opacity=dist<25?1:.55; if(Math.abs(d)<bd){ bd=Math.abs(d); best={o:it.o,dist}; } }
+  const inf=best?`${best.o.lbl} · ${Math.round(best.dist)} m`:''; if(cache.cmpInf!==inf){ cache.cmpInf=inf; CMP.info.textContent=inf; CMP.info.hidden=!inf; }
+  CMP.bud.hidden=!BUD.on; if(BUD.on) place(CMP.bud,bearingTo(BUD.pos.x,BUD.pos.z),'cmpB');
+}
 /* ================= démarrage ================= */
 const TITLE_SEL=['maldives','roussay'];
 function loadCampaign(){
@@ -3406,7 +3513,7 @@ const GEAR_ROWS=[
   {k:'mix', label:'Mélange du bloc', opts:[['air','Air'],['ean29','Nitrox 29'],['ean32','Nitrox 32'],['ean36','Nitrox 36']], info:v=>v==='air'?"Air (21 % d'O₂) : narcose possible dès 30 m.":`${MIXES[v].label} : MOD ${Math.floor(modOf(MIXES[v].fo2))} m (PpO₂ 1,6 bar). Moins d'azote, donc plus de temps sans palier.`},
   {k:'pony', label:'Pony 6 L', opts:[['none','Sans'],['air','Air'],['ean50','Nitrox 50 (déco)']], info:v=>v==='ean50'?`Gaz de déco : interdit sous ${Math.floor(modOf(.5))} m. X pour basculer dessus aux paliers.`:v==='air'?'Source de secours indépendante : X pour basculer.':'Pas de second détendeur indépendant.'},
   {k:'suit', label:'Combinaison', opts:Object.entries(SUITS).map(([k,v])=>[k,v.label]), info:()=>`Lest conseillé : ${leadKg()} kg. Le néoprène s'écrase en profondeur : tu deviens plus lourd en descendant.`},
-  {k:'bcd', label:'Gilet', opts:[['real','Réaliste (gonfleur / purge)'],['assist','Assisté']], info:v=>v==='real'?'Gonfle (G) par petites touches en descendant, purge (P) en remontant : l\'air du gilet se dilate à la remontée.':'Flottabilité neutre automatique : on palme pour monter ou descendre.'},
+  {k:'bcd', label:'Gilet', opts:[['real','Réaliste (gonfleur / purge)'],['assist','Assisté']], info:v=>v==='real'?'Gonfle (Espace) par petites touches en descendant, purge (C ou clic droit) en remontant : l\'air du gilet se dilate à la remontée.':'Flottabilité neutre automatique : on palme pour monter ou descendre.'},
   {k:'algo', label:'Décompression', opts:[['mn90','Tables MN90'],['buhl','Ordinateur GF 85']], info:v=>v==='mn90'?"Tables FFESSM : profondeur max et durée depuis l'immersion ; paliers à 3, 6, 9 m ; remontée à 15 m/min.":'Bühlmann ZH-L16C, gradient factor 85 : calcul continu, tissu par tissu.'},
   {k:'buddy', label:'Binôme', opts:[['yes','Avec binôme'],['no','Seul']], info:v=>v==='yes'?'Il te suit, lit tes signes et te fait les siens. Coup de lampe (Q) pour attirer son attention.':'Plongée en solo : personne pour te dépanner.'},
   {k:'season', label:'Saison', only:'roussay', opts:[['auto','Ce mois-ci'],['automne','Automne'],['hiver','Hiver'],['printemps','Printemps'],['ete','Été']], info:()=>{ const z=SEASONS[seasonId()]; return `${z.label} : ${z.note}.`; }},
