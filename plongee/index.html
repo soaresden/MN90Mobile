@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="description" content="Simulateur de plongée rétro : la carrière de Roussay et Maaya Thila (atoll d'Ari, Maldives). Matériel, gilet, ordinateur MN90, narcose, paliers et scan de la faune.">
 <link rel="icon" href="../icons/logo.svg">
-<title>Maaya Thila</title>
+<title>Plongée Simulator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Barlow+Condensed:wght@600;700&display=swap">
@@ -41,7 +41,7 @@ button.ghost{border-color:var(--line);color:var(--dim);background:transparent;bo
 button:disabled{opacity:.45;cursor:default}
 
 /* ---------- HUD ---------- */
-#hud{position:absolute;inset:0;pointer-events:none}
+#hud{position:absolute;inset:0;pointer-events:none;z-index:3}
 .panel{background:var(--panel);border:2px solid var(--line);box-shadow:3px 3px 0 #000;padding:6px 10px}
 .col-left{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));left:calc(10px + env(safe-area-inset-left,0px));display:flex;flex-direction:column;gap:8px;width:min(300px,calc(100vw - 180px))}
 .depth{display:flex;align-items:baseline;gap:6px}
@@ -163,6 +163,30 @@ kbd{font-family:var(--f-title);font-size:12px;border:2px solid var(--lagoon);col
 }
 #mask{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .35s}
 #mask.on{opacity:1}
+svg.ico{width:1.35em;height:1.35em;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.28em;flex:none}
+.tbtns button svg.ico{width:26px;height:26px}
+#inflator button{display:flex;align-items:center;justify-content:center;gap:6px}
+#inflator button svg.ico{width:24px;height:24px}
+#inflator button.on{color:var(--lagoon);border-color:var(--lagoon);background:#0e4152}
+#inflator button#bLamp.on{color:#fff6d8;border-color:#fff6d8} #inflator button#bLamp.red{color:var(--coral);border-color:var(--coral)}
+#inflator .acc{grid-template-columns:1fr 1fr 1fr!important}
+.acc-txt{display:none!important}
+.bcd-txt{flex-direction:row!important;align-items:center;gap:6px}
+.bcd-txt svg.ico{width:22px;height:22px;color:var(--dim)}
+.side-row{display:flex;gap:12px;align-items:center;font-size:19px}
+.side-row span{display:flex;align-items:center;gap:4px}
+.side-row svg.ico{color:var(--dim)}
+.side-row b{font-weight:400;font-variant-numeric:tabular-nums}
+#side{min-width:0!important}
+#wristInfo{display:flex!important;gap:12px;align-items:center}
+#wristInfo .wi{display:flex;align-items:center;gap:4px}
+#wristInfo .wi:first-child svg.ico{color:var(--coral)}
+#wristInfo.tense .wi:first-child svg.ico{color:var(--sand)}
+#wristInfo.panic .wi:first-child svg.ico{color:var(--danger);animation:blink .5s steps(2) infinite}
+#wristInfo .wi:nth-child(2) svg.ico{color:#9be7c4}
+.ctrl-det summary{cursor:pointer;color:var(--dim);font-size:18px}
+.ctrl-det[open] summary{margin-bottom:8px}
+#inflator button{touch-action:none;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 #inflator{position:absolute;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:236px;display:grid;grid-template-columns:1fr 1fr;gap:6px;pointer-events:auto}
 #inflator .bcd{grid-column:1/3;display:flex;gap:8px;align-items:stretch;background:var(--panel);border:2px solid var(--line);padding:6px 8px;box-shadow:3px 3px 0 #000}
 .bcd-bar{width:16px;height:44px;border:2px solid var(--line);background:#01090e;position:relative}
@@ -184,7 +208,7 @@ kbd{font-family:var(--f-title);font-size:12px;border:2px solid var(--lagoon);col
 .touch .col-left{display:none}
 @media (max-width:900px){ #toasts{width:calc(100vw - 32px);top:auto;bottom:calc(46% + env(safe-area-inset-bottom,0px))} }
 @media (max-height:560px){ #computer .lcd{font-size:15px} .cp-depth{font-size:26px} #inflator .bcd{display:none} .acc-txt{display:none} }
-#gear{position:absolute;inset:0;pointer-events:none}
+#gear{position:absolute;inset:0;pointer-events:none;z-index:5}
 #gear .gear-sum{position:absolute;left:calc(10px + env(safe-area-inset-left,0px));top:calc(10px + env(safe-area-inset-top,0px));width:min(270px,calc(100vw - 32px));opacity:.94}
 #gearSum{display:grid;gap:1px;margin-top:4px}
 #gearSum div{display:flex;justify-content:space-between;gap:10px;font-size:16px}
@@ -210,7 +234,7 @@ kbd{font-family:var(--f-title);font-size:12px;border:2px solid var(--lagoon);col
 #lockhint{position:absolute;left:50%;top:58%;transform:translateX(-50%);font-size:18px;color:var(--dim)}
 
 /* ---------- Overlays ---------- */
-.overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow:auto}
+.overlay{z-index:5;position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(16px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));overflow:auto}
 #title{background:linear-gradient(180deg,rgba(2,22,34,.1) 0%,rgba(2,22,34,.6) 50%,rgba(2,22,34,.95) 100%)}
 .title-card{max-width:820px;width:100%;display:flex;flex-direction:column;gap:14px;margin:auto}
 .eyebrow{font-family:var(--f-title);font-size:11px;letter-spacing:.2em;color:var(--sand)}
@@ -270,7 +294,7 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
 #nogl{color:var(--ink);font-size:22px;max-width:40ch;text-align:center}
 
 /* ---------- Tactile ---------- */
-#touch{position:absolute;inset:0;touch-action:none}
+#touch{position:absolute;inset:0;touch-action:none;z-index:2}
 #joyBase{position:absolute;width:120px;height:120px;border:2px dashed rgba(134,178,184,.5);left:calc(28px + env(safe-area-inset-left,0px));bottom:calc(28px + env(safe-area-inset-bottom,0px));pointer-events:none}
 #joyKnob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;background:rgba(95,240,220,.25);border:2px solid var(--lagoon)}
 .tbtns{position:absolute;right:calc(16px + env(safe-area-inset-right,0px));bottom:calc(20px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(3,70px);gap:8px}
@@ -333,6 +357,28 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
 
 
 <div id="app">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v15M6 13l6 6 6-6"/></symbol>
+      <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="2.5"/></symbol>
+      <symbol id="i-act" viewBox="0 0 24 24"><path d="M8 3v18M16 3v18M8 8h8M8 13h8M8 18h8"/></symbol>
+      <symbol id="i-lamp" viewBox="0 0 24 24"><path d="M2 10h9v4H2zM11 9l5-3v12l-5-3M19 8l2-1.5M19.5 12H22M19 16l2 1.5"/></symbol>
+      <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6"/></symbol>
+      <symbol id="i-infl" viewBox="0 0 24 24"><path d="M7 4h3l2 3 2-3h3v16H7zM12 16v-6M9.5 12.5 12 10l2.5 2.5"/></symbol>
+      <symbol id="i-purge" viewBox="0 0 24 24"><circle cx="8" cy="17" r="3"/><circle cx="14.5" cy="10.5" r="2.3"/><circle cx="18" cy="4.5" r="1.6"/></symbol>
+      <symbol id="i-pony" viewBox="0 0 24 24"><path d="M9 7h6v14H9zM10.5 7V4h3v3M15 5h3"/></symbol>
+      <symbol id="i-flash" viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6z"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></symbol>
+      <symbol id="i-cross" viewBox="0 0 24 24"><path d="M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 4h11l-2.5 4L17 12H6"/></symbol>
+      <symbol id="i-fish" viewBox="0 0 24 24"><path d="M2 12c3.5-5.5 10-6.5 15 0-5 6.5-11.5 5.5-15 0zM17 12l5-3.5v7z"/><circle cx="7" cy="11" r=".8"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></symbol>
+      <symbol id="i-pts" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-vest" viewBox="0 0 24 24"><path d="M7 4h3l2 3 2-3h3v16H7z"/></symbol>
+    </defs>
+  </svg>
+
   <canvas id="view" aria-label="Vue sous-marine en 3D de l'atoll"></canvas>
 
   <svg id="mask" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">
@@ -361,15 +407,16 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
       </div></div>
     </div>
     <div id="wristInfo" class="panel">
-      <div><span class="ico">♥</span> <b id="cpHr">62</b> <i id="cpHrS">CALME</i> · santé <b id="cpHp">100</b></div>
-      <div id="cpZone">Surface</div>
-      <div><span class="arrow" id="arStation">▲</span> club <b id="dStation">0 m</b> · <span id="cpLim">N1 20 m</span></div>
+      <span class="wi"><svg class="ico" aria-hidden="true"><use href="#i-heart"/></svg><b id="cpHr">62</b><i id="cpHrS" hidden>CALME</i></span>
+      <span class="wi"><svg class="ico" aria-hidden="true"><use href="#i-cross"/></svg><b id="cpHp">100</b></span>
+      <span class="wi"><span class="arrow" id="arStation">▲</span><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg><b id="dStation">0 m</b></span>
+      <span id="cpZone" hidden></span><span id="cpLim" hidden></span>
     </div>
     <div id="inflator" aria-label="Gilet stabilisateur">
-      <div class="bcd"><div class="bcd-bar"><i id="bcdFill"></i></div><div class="bcd-txt"><span class="lbl">GILET</span><b id="bcdNet">flotte</b></div></div>
-      <button type="button" id="bInfl">▲ Gonfler <kbd>ESPACE</kbd></button>
-      <button type="button" id="bPurge">▼ Purger <kbd>P</kbd></button>
-      <div class="acc"><button type="button" id="bSrc">Pony <kbd>X</kbd></button><button type="button" id="bFlash">Flash <kbd>B</kbd></button></div>
+      <div class="bcd"><div class="bcd-bar"><i id="bcdFill"></i></div><div class="bcd-txt"><svg class="ico" aria-hidden="true"><use href="#i-vest"/></svg><b id="bcdNet">flotte</b></div></div>
+      <button type="button" id="bInfl" aria-label="Gonfler la stab" title="Gonfler"><svg class="ico" aria-hidden="true"><use href="#i-infl"/></svg><kbd>ESPACE</kbd></button>
+      <button type="button" id="bPurge" aria-label="Purger la stab" title="Purger"><svg class="ico" aria-hidden="true"><use href="#i-purge"/></svg><kbd>P</kbd></button>
+      <div class="acc"><button type="button" id="bSrc" aria-label="Pony" title="Pony"><svg class="ico" aria-hidden="true"><use href="#i-pony"/></svg><kbd>X</kbd></button><button type="button" id="bFlash" aria-label="Flash" title="Flash"><svg class="ico" aria-hidden="true"><use href="#i-flash"/></svg><kbd>B</kbd></button><button type="button" id="bLamp" aria-label="Lampe" title="Lampe"><svg class="ico" aria-hidden="true"><use href="#i-lamp"/></svg><kbd>F</kbd></button></div>
       <div class="acc-txt"><span id="accSrc">Respire : bloc</span> · <span id="accLamp">Lampe : éteinte</span> · <span id="accFlash">Flash : off</span></div>
     </div>
     <div class="panel" id="side"></div>
@@ -384,12 +431,12 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
   <div id="touch" hidden>
     <div id="joyBase"><div id="joyKnob"></div></div>
     <div class="tbtns">
-      <button id="tUp" type="button">Monter</button>
-      <button id="tScan" type="button">Scanner</button>
-      <button id="tAct" type="button">Action</button>
-      <button id="tDown" type="button">Descendre</button>
-      <button id="tLamp" type="button">Lampe</button>
-      <button id="tBook" type="button">Carnet</button>
+      <button id="tUp" type="button" aria-label="Monter" title="Monter"><svg class="ico" aria-hidden="true"><use href="#i-up"/></svg></button>
+      <button id="tScan" type="button" aria-label="Scanner" title="Scanner"><svg class="ico" aria-hidden="true"><use href="#i-scan"/></svg></button>
+      <button id="tAct" type="button" aria-label="Action" title="Action"><svg class="ico" aria-hidden="true"><use href="#i-act"/></svg></button>
+      <button id="tDown" type="button" aria-label="Descendre" title="Descendre"><svg class="ico" aria-hidden="true"><use href="#i-down"/></svg></button>
+      <button id="tLamp" type="button" aria-label="Lampe" title="Lampe"><svg class="ico" aria-hidden="true"><use href="#i-lamp"/></svg></button>
+      <button id="tBook" type="button" aria-label="Carnet" title="Carnet"><svg class="ico" aria-hidden="true"><use href="#i-book"/></svg></button>
     </div>
   </div>
 
@@ -427,8 +474,8 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
     <div class="title-card">
       <a id="mn90Back" href="../index.html">← MN90 Mobile</a>
       <div class="eyebrow">JEU DE PLONGÉE · DEUX SITES · CAMPAGNES DE RECENSEMENT</div>
-      <h1>MAAYA THILA</h1>
-      <p class="gloss">thila : en dhivehi, un pic de corail qui monte du fond sans percer la surface.</p>
+      <h1>PLONGÉE SIMULATOR</h1>
+      <p class="gloss">Deux sites : la carrière de Roussay et Maaya Thila, un pic de corail de l'atoll d'Ari.</p>
       <p class="story">Choisis un site, scanne la vie qui l'habite et observe comment elle réagit à ta présence, à ta lampe… et à ta peur.</p>
       <div class="sites">
         <div class="site panel" id="site-maldives">
@@ -447,11 +494,13 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
           <div class="fine">D'après le plan des lieux du site de plongée Du côté de Roussay. Niveau de fan, non officiel.</div>
         </div>
       </div>
+      <details class="ctrl-det"><summary>Commandes</summary>
       <div class="ctrls">
         <div class="panel"><h3>CLAVIER + SOURIS</h3><p>ZQSD / WASD palmer · Maj palmage rapide · Espace sauter, puis gonfler la stab · P purger · C palmer vers le bas · X pony · B flash · R ou clic maintenu scanner · E action · F lampe · M écran de l'ordi · V visibilité · Tab carnet</p></div>
         <div class="panel"><h3>MANETTE PLAYSTATION</h3><p>Sticks palmer / regarder · L3 palmage rapide · R2 / L2 palmer haut / bas · ▲ gonfler · ▼ purger · ◀ pony · ▶ flash · R1 scanner · L1 écran de l'ordi · ✕ action · □ lampe · △ carnet</p></div>
         <div class="panel"><h3>TACTILE</h3><p>Pouce gauche nager · glisser à droite pour regarder · boutons à l'écran</p></div>
       </div>
+      </details>
 
       <div class="actions"><button type="button" id="fsBtn" class="ghost">Plein écran paysage</button></div>
       <div class="fine">Prototype original · rendu façon 32 bits : 240 lignes, couleurs 15 bits, tramage, sommets qui tremblent.</div>
@@ -1559,10 +1608,10 @@ const MN90 = {"6":[[15,{},1,"A"],[30,{},1,"B"],[45,{},1,"C"],[75,{},1,"D"],[105,
 const MN90_D=Object.keys(MN90).map(Number).sort((a,b)=>a-b);
 const MIXES={air:{fo2:.21,label:'Air'}, ean29:{fo2:.29,label:'Nitrox 29'}, ean32:{fo2:.32,label:'Nitrox 32'}, ean36:{fo2:.36,label:'Nitrox 36'}, ean50:{fo2:.50,label:'Nitrox 50'}};
 const SUITS={s3:{label:'3 mm',v:3,warm:1}, s5:{label:'5 mm humide',v:5,warm:.8}, s7:{label:'7 mm semi-étanche',v:7,warm:.6}, dry:{label:'Étanche',v:3,warm:.25}};
-const GEAR_DEF={tank:12, mix:'air', pony:'air', suit:'s5', bcd:'real', algo:'mn90', season:'auto'};
+const GEAR_DEF={tank:12, mix:'air', pony:'none', suit:'s5', bcd:'real', algo:'mn90', season:'auto'};
 let GEAR={...GEAR_DEF};
-function loadGear(){ try{ Object.assign(GEAR, JSON.parse(localStorage.getItem('faru-gear')||'{}')); }catch(e){} }
-function saveGear(){ try{ localStorage.setItem('faru-gear', JSON.stringify(GEAR)); }catch(e){} }
+function loadGear(){ try{ Object.assign(GEAR, JSON.parse(localStorage.getItem('faru-gear-2')||'{}')); }catch(e){} }
+function saveGear(){ try{ localStorage.setItem('faru-gear-2', JSON.stringify(GEAR)); }catch(e){} }
 loadGear();
 const DV={ t:new Float64Array(16), main:200, pony:200, src:'main', bcd:0, K:0, diveT:0, maxD:0, inDive:false, surfT:0,
   ceil:0, ndl:99, plan:null, stopDone:{}, safety:0, asc:0, narc:0, ppo2:.21, oxT:0, omitT:0, flash:false, fastT:0, fastDeep:0, lastY:0, calc:0, narcT:0, lowTold:false, outTold:false };
@@ -1623,7 +1672,7 @@ function switchSrc(){
   toast(`Détendeur : ${g}.`);
   if(DV.src==='pony' && GEAR.pony==='ean50'){ const d=Math.max(0,-P.y); if(d>modOf(.5)) toast(`Attention : Nitrox 50 au-delà de ${Math.floor(modOf(.5))} m, la PpO₂ dépasse 1,6 bar !`,'bad'); }
 }
-function toggleFlash(){ DV.flash=!DV.flash; tone(DV.flash?1500:700,.05,'square',.04); toast(DV.flash?'Flash allumé : tu es repérable de loin.':'Flash éteint.'); }
+function toggleFlash(){ DV.flash=!DV.flash; tone(DV.flash?1500:700,.05,'square',.04);  }
 const NARC_MSG=["Narcose : tout va bien… peut-être un peu trop.","Tu fixes ton manomètre sans vraiment le lire.","Pourquoi remonter ? On est si bien ici.","Ton binôme a une tête très drôle, tout à coup.","Narcose : remonte de quelques mètres, elle se dissipe aussitôt."];
 // --- tick : tout se compte en minutes de plongée ---
 function diveTick(dt){
@@ -1840,7 +1889,7 @@ const LAMP_TXT = {off:['Éteinte','lamp-off'], white:['Blanche','lamp-white'], r
 
 function renderSide(){
   const [lt,lc]=LAMP_TXT[S.lamp];
-  let h=`<div class="lbl">CAMPAGNE</div><div class="row"><span>Espèces</span><b>${nSp()}/${SPECIES.length}</b></div><div class="row"><span>Comportements</span><b>${nObs()}/${OBS.length}</b></div><div class="row"><span>Points</span><b>${S.pr} PR</b></div><div class="row"><span>Lampe</span><span class="${lc}">${lt}</span></div><div class="row"><span>Visibilité</span><span>${visOpt().label}</span></div>`;
+  let h=`<div class="side-row"><span title="Espèces"><svg class="ico" aria-hidden="true"><use href="#i-fish"/></svg><b>${nSp()}/${SPECIES.length}</b></span><span title="Comportements"><svg class="ico" aria-hidden="true"><use href="#i-star"/></svg><b>${nObs()}/${OBS.length}</b></span><span title="Points de recherche"><svg class="ico" aria-hidden="true"><use href="#i-pts"/></svg><b>${S.pr}</b></span></div>`;
   const ups=Object.keys(UP_LABEL).filter(k=>S.up[k]);
   if(ups.length) h+='<div class="ups">'+ups.map(k=>`<i>${UP_LABEL[k]}</i>`).join('')+'</div>';
   setHTML(H.side,'side',h);
@@ -1909,6 +1958,8 @@ function updateHUD(){
   H.arSt.style.transform=`rotate(${arrowAngle(LV.station.x,LV.station.z)}rad)`;
   setText(H.dSt,'dst',Math.round(Math.hypot(P.x-LV.station.x,P.z-LV.station.z))+' m');
   setText(H.cpLim,'lim',`${LV.id==='roussay'?(S.up.n2?'N2':'N1'):'qualif'} ${lim} m${DV.narc>.15?' · narcose':''}`);
+  $('#bSrc').classList.toggle('on',DV.src==='pony'); $('#bFlash').classList.toggle('on',DV.flash); $('#bLamp').classList.toggle('on',S.lamp!=='off'); $('#bLamp').classList.toggle('red',S.lamp==='red');
+  $('#wristInfo').className='panel '+hc;
   H.comp.classList.toggle('deep', d>lim); H.comp.classList.toggle('narc', DV.narc>.15); H.comp.classList.toggle('fast', DV.asc>15);
   H.bcdFill.style.height=(clamp(bcdV(d)/18,0,1)*100).toFixed(0)+'%';
   const nb=GEAR.bcd==='real'?netBuoy(d):0;
@@ -1916,7 +1967,7 @@ function updateHUD(){
   setText(H.accLamp,'al',`Lampe : ${LAMP_TXT[S.lamp][0].toLowerCase()}`);
   setText(H.accFlash,'af',`Flash : ${DV.flash?'on':'off'}`);
   setText(H.accSrc,'as',`Respire : ${DV.src==='pony'?'pony':'bloc'}`);
-  setHTML(H.obj,'obj',objectiveHTML());
+  { const oh=objectiveHTML(); if(cache.obj!==oh){ cache.obj=oh; H.obj.innerHTML=oh; S.objUntil=performance.now()+11000; } const show=performance.now()<(S.objUntil||0); if(H.obj.hidden===show) H.obj.hidden=!show; }
   const showLock=!isTouch && S.mode==='play' && document.pointerLockElement!==canvas && lastInput==='kb';
   if(H.lockhint.hidden===showLock) H.lockhint.hidden=!showLock;
   postMat.uniforms.uFear.value=clamp((S.heart-100)/50,0,1);
@@ -2086,7 +2137,6 @@ function cycleLamp(){
   const order = S.up.red ? ['off','white','red'] : ['off','white'];
   S.lamp=order[(order.indexOf(S.lamp)+1)%order.length];
   tone(S.lamp==='off'?600:1200,.05,'square',.05); renderSide();
-  toast('Lampe : '+LAMP_TXT[S.lamp][0].toLowerCase());
 }
 function hurt(n,msg){ S.hp-=n; S.lastHurt=S.time; postMat.uniforms.uDamage.value=1; sfx.hurt(); if(msg) toast(msg,'bad'); }
 function exitLock(){ try{ if(document.exitPointerLock) document.exitPointerLock(); }catch(e){} }
@@ -2183,6 +2233,7 @@ for(const [id,prop] of [['#bInfl','infl'],['#bPurge','purge']]){ const b=$(id);
   const off=()=>{ touch[prop]=false; b.classList.remove('on'); }; b.addEventListener('pointerup',off); b.addEventListener('pointercancel',off); b.addEventListener('pointerleave',off); }
 $('#bSrc').addEventListener('pointerdown',e=>{ e.preventDefault(); if(S.mode==='play') switchSrc(); });
 $('#bFlash').addEventListener('pointerdown',e=>{ e.preventDefault(); if(S.mode==='play') toggleFlash(); });
+$('#bLamp').addEventListener('pointerdown',e=>{ e.preventDefault(); if(S.mode==='play') cycleLamp(); });
 $('#tAct').addEventListener('pointerdown',e=>{ e.preventDefault(); lastInput='touch'; interact(); });
 $('#tLamp').addEventListener('pointerdown',e=>{ e.preventDefault(); if(S.mode==='play') cycleLamp(); });
 $('#tBook').addEventListener('pointerdown',e=>{ e.preventDefault(); lastInput='touch'; if(S.mode==='play') openCarnet(); });
@@ -2877,11 +2928,9 @@ function startLevel(id,fresh){
   S.mode='play'; renderSide(); resetAnimals(); lockPointer();
   const first=!nSp();
   if(LV.id==='roussay'){
-    setTimeout(()=>toast(first ? `Roussay, ${SEASONS[seasonId()].label.toLowerCase()} : eau à ${Math.round(LV.temp(0))} °C en surface, ${Math.round(LV.temp(30))} °C à 30 m. Niveau 1 : 20 m max. Tu es sur la plateforme : ${G_JUMP()} pour le saut droit !` : "Retour à la carrière. Le carnet t'attend."),400);
-    if(first){ setTimeout(()=>toast('Les bouées en surface indiquent la profondeur du fond juste en dessous.'),4600); setTimeout(()=>toast('Le rideau de bulles du bulleur descend jusqu\'à 38 m : un bon repère.'),8800); }
+    setTimeout(()=>toast(first ? `Roussay · ${Math.round(LV.temp(0))} °C · N1 20 m max · ${G_JUMP()} : saut droit` : "Retour à la carrière. Le carnet t'attend."),400);
   } else {
-    setTimeout(()=>toast(first ? `Le lagon est juste là. Vise un poisson ou un corail et maintiens ${G_SCAN()} pour le scanner.` : "Retour à la station. Le carnet t'attend."),400);
-    if(first) setTimeout(()=>toast("Nage lentement : quand ton cœur s'emballe, tu fais plus de bulles et les animaux fuient."),5200);
+    setTimeout(()=>toast(first ? `Vise un poisson ou un corail · ${G_SCAN()} maintenu : scanner` : "Retour à la station. Le carnet t'attend."),400);
   }
 }
 function renderTitle(){
