@@ -435,6 +435,33 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
 #bTalk svg.ico{width:30px;height:30px}
 #bTalk kbd{font-size:9px;padding:0 3px;border-width:1px}
 .touch #bTalk{display:none}
+
+#gearStep{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(40px + env(safe-area-inset-bottom,0px));width:min(720px,calc(100vw - 24px));pointer-events:auto;display:flex;flex-direction:column;gap:6px;font-family:var(--f-read)}
+.gs-head{display:flex;align-items:center;gap:10px}
+.gs-head button{font-family:var(--f-read);font-weight:700;font-size:16px;text-transform:none;letter-spacing:0;padding:5px 12px}
+.gs-head button:disabled{opacity:.3}
+.gs-t{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px}
+#gsTitle{font-size:22px;font-weight:700;color:var(--lagoon)}
+#gsDots{display:flex;gap:5px} #gsDots i{width:8px;height:8px;border-radius:50%;background:#2b4652} #gsDots i.done{background:#5d8a95} #gsDots i.on{background:var(--lagoon)}
+.gs-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.gs-lbl{min-width:84px;color:var(--dim);font-size:16px;font-weight:600}
+.gs-opts{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.gs-o{font-family:var(--f-read);font-weight:600;font-size:16px;text-transform:none;letter-spacing:0;padding:6px 12px;background:#0a3140;border-color:#2b5866;box-shadow:2px 2px 0 #000;position:relative}
+.gs-o.on{background:var(--lagoon);color:#03222a;border-color:#fff}
+.gs-o.foc{outline:2px solid #fff6d8;outline-offset:2px}
+.gs-o.lock{opacity:.5} .gs-o em{font-style:normal;font-size:10px;font-weight:700;background:#b3261e;color:#fff;padding:0 4px;margin-left:6px;vertical-align:middle}
+#gearStep #gearInfo{display:flex;flex-direction:column;gap:1px;min-height:38px;border-top:1px solid #23414c;padding-top:5px}
+#gearStep #gearInfo b{font-size:17px!important;color:#dff6ff}
+#gearStep #gearInfo span{font-size:15px;color:var(--dim)}
+.gs-ready{margin:4px 0;font-size:18px;text-align:center}
+#gear .gear-hint{bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+  #gearStep{bottom:calc(6px + env(safe-area-inset-bottom,0px));width:min(620px,calc(100vw - 200px));gap:4px;padding:6px 8px}
+  #gsTitle{font-size:18px} .gs-o{font-size:14px;padding:5px 9px} .gs-lbl{min-width:64px;font-size:14px}
+  #gearStep #gearInfo{min-height:0} #gearStep #gearInfo span{font-size:13px}
+  #gear:not(.last) .gear-sum{display:none}
+  #gear.last .gear-sum{top:calc(6px + env(safe-area-inset-top,0px))}
+}
 #mn90Back{color:var(--dim);font-size:18px;text-decoration:none;align-self:flex-start}
 #mn90Back:hover{color:var(--lagoon)}
 </style>
@@ -572,8 +599,12 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
 
   <div id="gear" hidden>
     <div class="panel gear-sum"><div class="eyebrow">TON MATÉRIEL · <span id="gearSite"></span></div><div id="gearSum"></div></div>
-    <div class="panel gear-info" id="gearInfo"></div>
     <div class="gear-act"><button type="button" id="gearGo">Mise à l'eau</button><button type="button" class="ghost" id="gearCancel">Retour</button></div>
+    <div class="panel" id="gearStep">
+      <div class="gs-head"><button type="button" id="gsPrev" aria-label="Banc précédent">◀</button><div class="gs-t"><b id="gsTitle"></b><span id="gsDots"></span></div><button type="button" id="gsNext">Suivant ▶</button></div>
+      <div id="gsRows"></div>
+      <div id="gearInfo"></div>
+    </div>
     <div class="gear-hint" id="gearHint"></div>
     <div id="gearCross" hidden></div>
   </div>
@@ -1662,7 +1693,7 @@ function buildRoussay(){
 /* ================= niveaux ================= */
 const LV_M = {
   id:'maldives', saveKey:'faru-save-1', species:SPECIES_M, height:heightM, build:buildMaldives,
-  upgrades:['fins','red','scanner','deep','rebreather'], baseDepth:30, deepUp:'deep', deepDepth:45,
+  upgrades:['fins','red','scanner','rebreather'], baseDepth:30, deepUp:'deep', deepDepth:45,
   spawn:new V3(0,-.3,60), yaw:0, station:STATION, stationLabel:'Monter à la station', stationTitle:'Station de recherche',
   bounds:[-192,192,-192,192], thermo:0, temp:()=>29, jetty:new V3(0,1,48), surf:[1,1,1],
   winTitle:'Maaya Thila est recensé', winText:"Toutes les espèces du carnet sont documentées. Le rapport part au centre de recherche marine. Le récif reste à toi : de jour, de nuit, à l'aube.",
@@ -1682,7 +1713,7 @@ const LV_M = {
 };
 const LV_R = {
   id:'roussay', saveKey:'faru-save-roussay', species:SPECIES_R, height:(x,z)=>heightR(x,z), build:buildRoussay,
-  upgrades:['fins','scanner','n2'], baseDepth:20, deepUp:'n2', deepDepth:40,
+  upgrades:['fins','scanner'], baseDepth:20, deepUp:'n2', deepDepth:40,
   spawn:(()=>{ const [x,z]=rp(165,745); return new V3(x,-.3,z); })(), yaw:-Math.PI/2+.3, station:R_STATION, stationLabel:"Sortir à la mise à l'eau", stationTitle:"Le club · mise à l'eau",
   bounds:[-96,96,-60,60], thermo:0, fresh:true, temp:d=>SEASONS[seasonId()].temp(d), jetty:new V3(R_STATION.x,1.2,R_STATION.z), surf:[.62,.78,.5], deckStart:true,
   winTitle:'La carrière est recensée', winText:"Poissons, plantes et épaves : tout le carnet de Roussay est rempli. Il reste à y revenir de nuit, ou à aller voir le voilier des 38 m.",
@@ -1735,9 +1766,15 @@ const MN90 = {"6":[[15,{},1,"A"],[30,{},1,"B"],[45,{},1,"C"],[75,{},1,"D"],[105,
 const MN90_D=Object.keys(MN90).map(Number).sort((a,b)=>a-b);
 const MIXES={air:{fo2:.21,label:'Air'}, ean29:{fo2:.29,label:'Nitrox 29'}, ean32:{fo2:.32,label:'Nitrox 32'}, ean36:{fo2:.36,label:'Nitrox 36'}, ean50:{fo2:.50,label:'Nitrox 50'}};
 const SUITS={s3:{label:'3 mm',v:3,warm:1}, s5:{label:'5 mm humide',v:5,warm:.8}, s7:{label:'7 mm semi-étanche',v:7,warm:.6}, dry:{label:'Étanche',v:3,warm:.25}};
-const GEAR_DEF={tank:12, mix:'air', pony:'none', suit:'s5', bcd:'real', algo:'mn90', season:'auto', buddy:'yes'};
+const GEAR_DEF={tank:12, mix:'air', pony:'none', suit:'s5', bcd:'real', algo:'mn90', season:'auto', buddy:'yes', lvl:'n1', nx:'none'};
+const QUAL={n1:{lbl:'N1',d:20,txt:'Niveau 1 : 20 m'}, n2:{lbl:'N2',d:40,txt:'Niveau 2 : 40 m'}, n3:{lbl:'N3',d:60,txt:'Niveau 3 : 60 m'}};
+const NXQ={none:'Sans nitrox', nx:'Nitrox (≤ 40 % O₂)', nxc:'Nitrox confirmé'};
+// ce que tes qualifs autorisent
+const mixOk=v=> v==='air' || GEAR.nx!=='none';
+const ponyOk=v=> v!=='ean50' || GEAR.nx==='nxc';
+function fixQual(){ if(!QUAL[GEAR.lvl]) GEAR.lvl='n1'; if(!NXQ[GEAR.nx]) GEAR.nx='none'; if(!mixOk(GEAR.mix)) GEAR.mix='air'; if(!ponyOk(GEAR.pony)) GEAR.pony='air'; }
 let GEAR={...GEAR_DEF};
-function loadGear(){ try{ Object.assign(GEAR, JSON.parse(localStorage.getItem('faru-gear-2')||'{}')); }catch(e){} }
+function loadGear(){ try{ Object.assign(GEAR, JSON.parse(localStorage.getItem('faru-gear-2')||'{}')); }catch(e){} fixQual(); }
 function saveGear(){ try{ localStorage.setItem('faru-gear-2', JSON.stringify(GEAR)); }catch(e){} }
 loadGear();
 const DV={ t:new Float64Array(16), main:200, pony:200, src:'main', bcd:0, K:0, diveT:0, maxD:0, inDive:false, surfT:0,
@@ -1954,7 +1991,7 @@ const S = {
 const P=new V3(0,-.3,60), vel=new V3();
 let yaw=0, pitch=-.1;
 const speed = () => (S.up.fins?2.4:2)*(S.sprint?2.4:1);   // palmage : 2 m/s à l'écran = 30 m/min en temps de plongée
-const depthLimit = () => S.up[LV.deepUp] ? LV.deepDepth : LV.baseDepth;
+const depthLimit = () => QUAL[GEAR.lvl].d;
 const ctx = {daylight:1, night:false, dawn:false, dark:false, lampW:false, bubbles:.3, heart:62};
 
 function save(){ try{ localStorage.setItem(LV.saveKey, JSON.stringify({carnet:S.carnet, obs:S.obs, up:S.up, pr:S.pr, time:S.time, tod:S.tod, maxDepth:S.maxDepth, won:S.won})); }catch(e){} }
@@ -2043,7 +2080,7 @@ function renderSide(){
   setHTML(H.side,'side',h);
 }
 function nextLead(){
-  for(const s of SPECIES){ if(S.carnet[s.id]) continue; if(s.needs && !S.up[s.needs]) continue; return s; }
+  for(const s of SPECIES){ if(S.carnet[s.id]) continue; if(s.needs && !(s.needs==='n2' ? depthLimit()>=40 : S.up[s.needs])) continue; return s; }
   for(const s of SPECIES){ if(!S.carnet[s.id]) return s; }
   return null;
 }
@@ -2107,7 +2144,7 @@ function updateHUD(){
   setText(H.cpZone,'zone',zoneName());
   H.arSt.style.transform=`rotate(${arrowAngle(LV.station.x,LV.station.z)}rad)`;
   setText(H.dSt,'dst',Math.round(Math.hypot(P.x-LV.station.x,P.z-LV.station.z))+' m');
-  setText(H.cpLim,'lim',`${LV.id==='roussay'?(S.up.n2?'N2':'N1'):'qualif'} ${lim} m${DV.narc>.15?' · narcose':''}`);
+  setText(H.cpLim,'lim',`${QUAL[GEAR.lvl].lbl} ${lim} m${DV.narc>.15?' · narcose':''}`);
   $('#bSrc').classList.toggle('on',DV.src!=='main'); $('#bFlash').classList.toggle('on',DV.flash); $('#bLamp').classList.toggle('on',S.lamp!=='off'); $('#bLamp').classList.toggle('red',S.lamp==='red');
   $('#wristInfo').className='panel '+hc;
   H.comp.classList.toggle('deep', d>lim); H.comp.classList.toggle('narc', DV.narc>.15); H.comp.classList.toggle('fast', DV.asc>15);
@@ -2335,9 +2372,12 @@ addEventListener('keydown',e=>{
     else if(e.code==='KeyE'||e.code==='Enter'||e.code==='Space'){ if(S.menu&&S.menu[S.sel]) S.menu[S.sel].click(); }
     else if(e.code==='Escape'||e.code==='Tab') closeStation();
   } else if(S.mode==='gear'){
-    if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','KeyW','KeyA','KeyS','KeyD','KeyE','Space'].includes(e.code)) BENCH.kbAim=true;
-    if(e.code==='KeyE'||e.code==='Space'){ e.preventDefault(); benchChoose(BENCH.hover); }
-    else if(e.code==='Enter'){ e.preventDefault(); gearGo(); }
+    if(e.code==='ArrowLeft'||e.code==='KeyA') gsStep(-1);
+    else if(e.code==='ArrowRight'||e.code==='KeyD') gsStep(1);
+    else if(e.code==='ArrowUp'||e.code==='KeyW') gsFocus(-1);
+    else if(e.code==='ArrowDown'||e.code==='KeyS'||e.code==='Tab'){ e.preventDefault(); gsFocus(1); }
+    else if(e.code==='KeyE'||e.code==='Space'){ e.preventDefault(); const L=gsOpts(); if(GS.f>=0&&L[GS.f]) gsChoose(L[GS.f].k,L[GS.f].v); else gsFocus(0); }
+    else if(e.code==='Enter'){ e.preventDefault(); gsStep(1); }
     else if(e.code==='Escape') gearCancel();
   } else if(S.mode==='carnet'){
     const l=$('#carnetList');
@@ -2425,7 +2465,8 @@ function pollPad(dt){
     if(pressed(0)&&S.menu&&S.menu[S.sel]) S.menu[S.sel].click();
     if(pressed(1)) closeStation();
   } else if(S.mode==='gear'){
-    if(pressed(0)) benchChoose(BENCH.hover); if(pressed(1)) gearCancel(); if(pressed(3)||pressed(9)) gearGo();
+    if(pressed(14)) gsStep(-1); if(pressed(15)||pressed(5)) gsStep(1); if(pressed(4)) gsStep(-1); if(pressed(12)) gsFocus(-1); if(pressed(13)) gsFocus(1);
+    if(pressed(0)){ const L=gsOpts(); if(GS.f>=0&&L[GS.f]) gsChoose(L[GS.f].k,L[GS.f].v); else gsFocus(0); } if(pressed(1)) gearCancel(); if(pressed(3)||pressed(9)) gearGo();
   } else if(S.mode==='carnet'){
     $('#carnetList').scrollTop += (pad.my + pad.ly)*600*dt + (btn(13)?400*dt:0) - (btn(12)?400*dt:0);
     if(pressed(1)||pressed(3)||pressed(9)) closeCarnet();
@@ -2864,7 +2905,7 @@ function frame(){
   if(S.mode==='title') LV.titleCam(wt);
   else { camera.position.copy(P); camera.position.y+=Math.sin(wt*1.3)*.03; camera.rotation.set(pitch,yaw,Math.sin(wt*.7)*.01+Math.sin(wt*.9)*DV.narc*.05+Math.max(0,(S.cold||0)-.5)*Math.sin(wt*41)*.014); }
   // réfraction : sous l'eau, le masque grossit tout d'un tiers (indice 1,33) et resserre le champ de vision
-  { const tf = camera.position.y<0 ? 54 : 68; if(Math.abs(camera.fov-tf)>.05){ camera.fov+=(tf-camera.fov)*Math.min(1,dt*6); camera.updateProjectionMatrix(); } }
+  { const tf = camera.position.y<0 ? 70 : 80; if(Math.abs(camera.fov-tf)>.05){ camera.fov+=(tf-camera.fov)*Math.min(1,dt*6); camera.updateProjectionMatrix(); } }
   flashL.intensity = DV.flash && S.mode==='play' && (wt%1.2)<.08 ? 2.4 : 0;
   { const inWater = S.mode==='play' && camera.position.y<.12 && S.deck!=='wait' && S.deck!=='air';
     if(cache.mask!==inWater){ cache.mask=inWater; $('#mask').classList.toggle('on',inWater); }
@@ -3008,31 +3049,43 @@ function buildBench(site){
   }
   { const yb=site==='roussay'?.84:1.36; const hb=card(['BINÔME'],1.1,.15,{w:256,h:40,bg:'#2b2216',fg:'#f3e6c4',size:28}); hb.position.set(0,yb,0); sV.add(hb);
     [['yes','AVEC'],['no','SEUL']].forEach(([v,l],i)=>add(card([l],.44,.17,{bg:'#d7f0e4',size:38}),'buddy',v,-.25+i*.5,yb-.25,0,0,sV)); }
+  // panneau des qualifications (à droite, derrière la visibilité)
+  const sQ=station(110,null,0); sQ.add(mesh([part(G.box,[.5,.36,.22],M(0,1.25,-.05,0,0,0,1.7,1.9,.06)),part(G.box,legC,M(0,.15,-.05,0,0,0,.08,.3,.08))]));
+  { const hq=card(['QUALIFICATIONS'],1.3,.15,{w:320,h:40,bg:'#2b2216',fg:'#f3e6c4',size:26}); hq.position.set(0,2.02,0); sQ.add(hq);
+    [['n1','NIVEAU 1','20 m'],['n2','NIVEAU 2','40 m'],['n3','NIVEAU 3','60 m']].forEach(([v,a,b],i)=>add(card([a,b],.46,.26,{bg:'#e4eef8',size:36}),'lvl',v,-.52+i*.52,1.66,0,0,sQ));
+    const hn=card(['NITROX'],1.1,.15,{w:256,h:40,bg:'#2b2216',fg:'#f3e6c4',size:28}); hn.position.set(0,1.3,0); sQ.add(hn);
+    [['none','SANS','air seul'],['nx','NITROX','≤ 40 % O₂'],['nxc','CONFIRMÉ','déco Nx50']].forEach(([v,a,b],i)=>add(card([a,b],.46,.26,{bg:v==='none'?'#f1eee4':NITROX_Y,band:v==='none'?null:NITROX_G,size:34}),'nx',v,-.52+i*.52,.96,0,0,sQ)); }
   // repères ✓ au-dessus des choix actuels
   const chk=new THREE.SpriteMaterial({map:textTex(['✓'],{w:64,h:64,bg:'#5ff0dc',fg:'#03222a',size:52}),depthTest:false});
   BENCH.items.forEach(o=>{ const s=new THREE.Sprite(chk); s.scale.set(.09,.09,1); s.visible=false; s.renderOrder=5; o.userData.check=s; sc.add(s); });
+  // cadenas « QUALIF » sur ce que tes qualifications n'autorisent pas
+  const lockM=new THREE.SpriteMaterial({map:textTex(['QUALIF'],{w:128,h:44,bg:'#b3261e',fg:'#fff',size:30}),depthTest:false});
+  BENCH.items.forEach(o=>{ const it=o.userData.item; if(!((it.k==='mix'&&it.v!=='air')||(it.k==='pony'&&it.v==='ean50'))) return; const l=new THREE.Sprite(lockM); l.scale.set(.2,.07,1); l.renderOrder=6; l.visible=false; o.userData.lock=l; sc.add(l); });
   BENCH.yaw=0; BENCH.pitch=-.22;
 }
-const BENCH_LABEL={tank:'Bloc', mix:'Mélange', pony:'Pony 6 L', suit:'Combinaison', bcd:'Gilet', algo:'Décompression', season:'Saison', vis:'Visibilité', lamp:'Lampe', buddy:'Binôme'};
+const BENCH_LABEL={tank:'Bloc', mix:'Mélange', pony:'Pony 6 L', suit:'Combinaison', bcd:'Gilet', algo:'Décompression', season:'Saison', vis:'Visibilité', lamp:'Lampe', buddy:'Binôme', lvl:'Niveau', nx:'Nitrox'};
 function benchItemText(it){
   if(!it) return null;
   if(it.k==='go') return ["Mise à l'eau", 'Prendre ce matériel et aller à l\'eau (Entrée).'];
   if(it.k==='back') return ['Retour', "Revenir à l'écran précédent (Échap)."];
   if(it.k==='lamp') return ['Lampe de plongée', 'Toujours avec toi : F pour l\'allumer (blanc' + (S.up.red?', rouge':'') + ').'];
   const r=GEAR_ROWS.find(r=>r.k===it.k); const o=optsOf(r).find(o=>String(o[0])===String(it.v));
-  return [`${BENCH_LABEL[it.k]} : ${o?o[1]:it.v}`, r.info?r.info(it.v):''];
+  const lk=(it.k==='mix'&&!mixOk(it.v))||(it.k==='pony'&&!ponyOk(it.v));
+  return [`${BENCH_LABEL[it.k]} : ${o?o[1]:it.v}${lk?' · qualif requise':''}`, r.info?r.info(it.v):''];
 }
 function benchSync(){
   for(const o of BENCH.items){
     const it=o.userData.item, s=o.userData.check; if(!s) continue;
     let on=false;
-    if(['tank','mix','pony','suit','bcd','algo','season','buddy'].includes(it.k)) on=String(GEAR[it.k])===String(it.v);
+    if(['tank','mix','pony','suit','bcd','algo','season','buddy','lvl','nx'].includes(it.k)) on=String(GEAR[it.k])===String(it.v);
     else if(it.k==='vis') on=GS.vis===it.v;
     s.visible=on;
-    const bb=new THREE.Box3().setFromObject(o); s.position.set((bb.min.x+bb.max.x)/2, bb.max.y+.07, (bb.min.z+bb.max.z)/2);
+    if(o.userData.lock) o.userData.lock.visible = (it.k==='mix'&&!mixOk(it.v)) || (it.k==='pony'&&!ponyOk(it.v));
+    o.updateWorldMatrix(true,true); const bb=new THREE.Box3().setFromObject(o); s.position.set((bb.min.x+bb.max.x)/2, bb.max.y+.07, (bb.min.z+bb.max.z)/2);
+    if(o.userData.lock){ const c=new V3((bb.min.x+bb.max.x)/2,(bb.min.y+bb.max.y)/2+.02,(bb.min.z+bb.max.z)/2), t=new V3(0,1.55,2.35).sub(c).normalize(); o.userData.lock.position.copy(c).addScaledVector(t,.08); }
   }
   const sum=[
-    ['Bloc',`${GEAR.tank} L · 200 bar`], ['Mélange',`${MIXES[GEAR.mix].label}${GEAR.mix!=='air'?` · MOD ${Math.floor(modOf(MIXES[GEAR.mix].fo2))} m`:''}`],
+    ['Niveau',`${QUAL[GEAR.lvl].lbl} · ${QUAL[GEAR.lvl].d} m`+(GEAR.nx!=='none'?(GEAR.nx==='nx'?' · Nitrox':' · Nitrox conf.'):'')], ['Bloc',`${GEAR.tank} L · 200 bar`], ['Mélange',`${MIXES[GEAR.mix].label}${GEAR.mix!=='air'?` · MOD ${Math.floor(modOf(MIXES[GEAR.mix].fo2))} m`:''}`],
     ['Pony',GEAR.pony==='none'?'sans':GEAR.pony==='air'?'6 L air':'6 L Nitrox 50'], ['Combi',`${SUITS[GEAR.suit].label} · lest ${leadKg()} kg`],
     ['Gilet',GEAR.bcd==='real'?'réaliste':'assisté'], ['Déco',GEAR.algo==='mn90'?'tables MN90':'ordinateur GF 85'],
     ...(GS.id==='roussay'?[['Saison',`${SEASONS[seasonId()].label} · ${Math.round(LV.temp(0))} °C`]]:[]),
@@ -3051,35 +3104,26 @@ function benchChoose(obj){
   if(it.k==='go'){ gearGo(); return; }
   if(it.k==='back'){ gearCancel(); return; }
   if(it.k==='lamp'){ tone(900,.05,'square',.04); return; }
+  if((it.k==='mix'&&!mixOk(it.v))||(it.k==='pony'&&!ponyOk(it.v))){ tone(180,.12,'square',.05); $('#gearInfo').innerHTML=`<b>Qualification requise</b><span>${it.k==='pony'?'Le Nx50 de déco demande le Nitrox confirmé':'Ce mélange demande la qualification Nitrox'} : choisis-la au panneau QUALIFICATIONS.</span>`; BENCH.hover=null; return; }
   const r=GEAR_ROWS.find(r=>r.k===it.k);
   setGearVal(r,it.v); tone(660,.06,'square',.05); tone(990,.08,'square',.04,0,.06);
   obj.position.y+=.04; setTimeout(()=>{ obj.position.y-=.04; },140);
 }
 function benchUpdate(dt){
-  let ry=0, rx=0;
-  if(keys.has('ArrowLeft')||keys.has('KeyA')) ry+=1; if(keys.has('ArrowRight')||keys.has('KeyD')) ry-=1;
-  if(keys.has('ArrowUp')||keys.has('KeyW')) rx+=1; if(keys.has('ArrowDown')||keys.has('KeyS')) rx-=1;
-  ry-=pad.mx+pad.lx; rx-=pad.my+pad.ly;
-  BENCH.yaw=clamp(BENCH.yaw+ry*1.4*dt,-1.45,1.45); BENCH.pitch=clamp(BENCH.pitch+rx*1.1*dt,-.75,.35);
+  { const st=GSTEPS[GS.step||0], ty=-st.deg*Math.PI/180, k=Math.min(1,dt*4.5); BENCH.yaw+=(ty-BENCH.yaw)*k; BENCH.pitch+=(st.pitch-BENCH.pitch)*k; }
   if(BENCH.cam.aspect!==camera.aspect){ BENCH.cam.aspect=camera.aspect; BENCH.cam.updateProjectionMatrix(); }
   BENCH.cam.position.set(0,1.55,2.35); BENCH.cam.rotation.set(BENCH.pitch,BENCH.yaw,0);
   BENCH.cam.updateMatrixWorld();
-  const useCenter = lastInput!=='kb' || !BENCH.ptr || document.pointerLockElement===canvas || BENCH.kbAim;
-  const h = useCenter ? benchPickAt(0,0) : benchPickAt(BENCH.ptr.x,BENCH.ptr.y);
-  if(h!==BENCH.hover){
-    if(BENCH.hover) BENCH.hover.scale.setScalar(1);
-    BENCH.hover=h; if(h) h.scale.setScalar(1.08);
-    const t=benchItemText(h&&h.userData.item);
-    $('#gearInfo').innerHTML = t ? `<b>${t[0]}</b><span>${t[1]}</span>` : `<b>Le banc du club</b><span>Vise un équipement et clique dessus (ou E / ✕) pour le prendre.</span>`;
-  }
-  $('#gearCross').hidden=!useCenter;
+  const h=GS.hl||null; if(h!==BENCH.hover){ if(BENCH.hover) BENCH.hover.scale.setScalar(1); BENCH.hover=h; }
+  if(h) h.scale.setScalar(1.08+Math.sin(wt*5)*.03);
+  $('#gearCross').hidden=true;
 }
-canvas.addEventListener('pointerdown',e=>{ if(S.mode!=='gear') return; BENCH.down={x:e.clientX,y:e.clientY,moved:0,yaw:BENCH.yaw,pitch:BENCH.pitch}; if(e.pointerType!=='mouse') lastInput='touch'; else { lastInput='kb'; BENCH.kbAim=false; } });
+canvas.addEventListener('pointerdown',e=>{ if(S.mode!=='gear') return; return; BENCH.down={x:e.clientX,y:e.clientY,moved:0,yaw:BENCH.yaw,pitch:BENCH.pitch}; if(e.pointerType!=='mouse') lastInput='touch'; else { lastInput='kb'; BENCH.kbAim=false; } });
 canvas.addEventListener('pointermove',e=>{
   if(S.mode!=='gear') return;
   const r=canvas.getBoundingClientRect(); BENCH.ptr={x:(e.clientX-r.left)/r.width*2-1, y:-((e.clientY-r.top)/r.height*2-1)};
   if(e.pointerType==='mouse'){ lastInput='kb'; BENCH.kbAim=false; }
-  if(BENCH.down){ const dx=e.clientX-BENCH.down.x, dy=e.clientY-BENCH.down.y; BENCH.down.moved=Math.max(BENCH.down.moved,Math.hypot(dx,dy)); if(BENCH.down.moved>6){ BENCH.yaw=clamp(BENCH.down.yaw+dx*.004,-1.45,1.45); BENCH.pitch=clamp(BENCH.down.pitch+dy*.004,-.75,.35); } }
+  if(BENCH.down){ const dx=e.clientX-BENCH.down.x, dy=e.clientY-BENCH.down.y; BENCH.down.moved=Math.max(BENCH.down.moved,Math.hypot(dx,dy)); if(BENCH.down.moved>6){ BENCH.yaw=clamp(BENCH.down.yaw+dx*.004,-1.45,2.05); BENCH.pitch=clamp(BENCH.down.pitch+dy*.004,-.75,.35); } }
 });
 canvas.addEventListener('pointerup',e=>{
   if(S.mode!=='gear' || !BENCH.down) return;
@@ -3564,6 +3608,8 @@ const GEAR_ROWS=[
   {k:'suit', label:'Combinaison', opts:Object.entries(SUITS).map(([k,v])=>[k,v.label]), info:()=>`Lest conseillé : ${leadKg()} kg. Le néoprène s'écrase en profondeur : tu deviens plus lourd en descendant.`},
   {k:'bcd', label:'Gilet', opts:[['real','Réaliste (gonfleur / purge)'],['assist','Assisté']], info:v=>v==='real'?'Gonfle (Espace) par petites touches en descendant, purge (C ou clic droit) en remontant : l\'air du gilet se dilate à la remontée.':'Flottabilité neutre automatique : on palme pour monter ou descendre.'},
   {k:'algo', label:'Décompression', opts:[['mn90','Tables MN90'],['buhl','Ordinateur GF 85']], info:v=>v==='mn90'?"Tables FFESSM : profondeur max et durée depuis l'immersion ; paliers à 3, 6, 9 m ; remontée à 15 m/min.":'Bühlmann ZH-L16C, gradient factor 85 : calcul continu, tissu par tissu.'},
+  {k:'lvl', label:'Niveau', opts:Object.entries(QUAL).map(([k,v])=>[k,v.txt]), info:v=>`${QUAL[v].txt} maximum. Au-delà, l'ordi et ton binôme te font remonter.${v==='n1'?' (Le N1 plonge encadré : ton binôme fait office de guide.)':''}`},
+  {k:'nx', label:'Nitrox', opts:Object.entries(NXQ), info:v=>v==='none'?'Air seulement.':v==='nx'?'Mélanges jusqu\'à 40 % d\'O₂ (Nx29, 32, 36), PpO₂ max 1,6.':'Tous les mélanges, dont le Nx50 de déco dans la pony.'},
   {k:'buddy', label:'Binôme', opts:[['yes','Avec binôme'],['no','Seul']], info:v=>v==='yes'?'Il te suit, lit tes signes et te fait les siens. Coup de lampe (Q) pour attirer son attention.':'Plongée en solo : personne pour te dépanner.'},
   {k:'season', label:'Saison', only:'roussay', opts:[['auto','Ce mois-ci'],['automne','Automne'],['hiver','Hiver'],['printemps','Printemps'],['ete','Été']], info:()=>{ const z=SEASONS[seasonId()]; return `${z.label} : ${z.note}.`; }},
   {k:'vis', label:'Visibilité', opts:null, info:v=>GS.id==='maldives'?(v==='clear'?"L'eau claire des atolls : 50 m et plus.":'Eau plus chargée que d\'habitude.'):v==='real'?'2,5 m : la visibilité habituelle en carrière.':v==='medium'?'Environ 6 m.':'La visibilité par défaut du jeu.'},
@@ -3572,7 +3618,29 @@ const GS={id:null, fresh:false, fromStation:false, row:0, vis:'clear'};
 function gearRows(){ return GEAR_ROWS.filter(r=>!r.only || r.only===GS.id); }
 function optsOf(r){ return r.k==='vis' ? VIS_SETS[GS.id].map(o=>[o.id,o.label]) : r.opts; }
 function gearVal(r){ return r.k==='vis' ? GS.vis : GEAR[r.k]; }
-function setGearVal(r,v){ if(r.k==='vis') GS.vis=v; else GEAR[r.k]=v; renderGear(); }
+function setGearVal(r,v){ if(r.k==='vis') GS.vis=v; else GEAR[r.k]=v; fixQual(); renderGear(); }
+// Menu guidé : la caméra passe de banc en banc, on choisit dans le panneau
+const GSTEPS=[
+  {t:'Qualifications', deg:110, pitch:-.07, rows:['lvl','nx']},
+  {t:'Bloc', deg:-54, pitch:-.2, rows:['tank']},
+  {t:'Mélange', deg:-28, pitch:-.3, rows:['mix']},
+  {t:'Pony 6 L', deg:0, pitch:-.32, rows:['pony']},
+  {t:'Décompression', deg:28, pitch:-.3, rows:['algo']},
+  {t:'Gilet', deg:54, pitch:-.3, rows:['bcd']},
+  {t:'Combinaison', deg:0, pitch:.02, rows:['suit']},
+  {t:'Conditions du jour', deg:80, pitch:-.07, rows:['vis','season','buddy']},
+  {t:"Mise à l'eau", deg:-80, pitch:-.08, rows:[]}
+];
+const optLocked=(k,v)=>(k==='mix'&&!mixOk(v))||(k==='pony'&&!ponyOk(v));
+function gsOpts(){ const st=GSTEPS[GS.step], out=[]; for(const k of st.rows){ const r=GEAR_ROWS.find(r=>r.k===k); if(!r||(r.only&&r.only!==GS.id)) continue; for(const [v] of optsOf(r)) out.push({k,v,r}); } return out; }
+function gsChoose(k,v){
+  const r=GEAR_ROWS.find(r=>r.k===k); const o=optsOf(r).find(o=>String(o[0])===String(v)); if(!o) return;
+  if(optLocked(k,o[0])){ tone(180,.12,'square',.05); $('#gearInfo').innerHTML=`<b>Qualification requise</b><span>${k==='pony'?'Le Nx50 de déco demande le Nitrox confirmé':'Ce mélange demande la qualification Nitrox'} : vois le premier banc, QUALIFICATIONS.</span>`; return; }
+  setGearVal(r,o[0]); tone(660,.06,'square',.05); tone(990,.08,'square',.04,0,.06);
+  const it=BENCH.items.find(x=>x.userData.item.k===k&&String(x.userData.item.v)===String(o[0])); if(it){ it.position.y+=.04; setTimeout(()=>{ it.position.y-=.04; },140); }
+}
+function gsStep(d){ const n=GSTEPS.length; if(d>0 && GS.step===n-1){ gearGo(); return; } GS.step=clamp(GS.step+d,0,n-1); GS.f=-1; tone(900,.03,'square',.03); renderGear(); }
+function gsFocus(d){ const L=gsOpts(); if(!L.length) return; GS.f = GS.f<0 ? Math.max(0,L.findIndex(o=>String(gearVal(o.r))===String(o.v))) : (GS.f+d+L.length)%L.length; renderGear(); }
 function renderGear(){
   if(BENCH.site!==GS.id) buildBench(GS.id);
   $('#gearSite').textContent = GS.id==='roussay' ? 'ROUSSAY · EAU DOUCE' : "ATOLL D'ARI · 29 °C";
@@ -3581,13 +3649,35 @@ function renderGear(){
     : lastInput==='touch' ? 'Glisse pour regarder · touche un équipement pour le prendre'
     : 'Souris : viser · clic : prendre · glisser : regarder · Entrée : mise à l\'eau';
   benchSync();
-  const t=benchItemText(BENCH.hover&&BENCH.hover.userData.item);
-  if(!t) $('#gearInfo').innerHTML=`<b>Le banc du club</b><span>Vise un équipement et clique dessus (ou E / ✕) pour le prendre.</span>`;
+  const st=GSTEPS[GS.step||0], last=GS.step===GSTEPS.length-1;
+  $('#gsTitle').textContent=st.t;
+  $('#gsDots').innerHTML=GSTEPS.map((_,i)=>`<i class="${i===GS.step?'on':i<GS.step?'done':''}"></i>`).join('');
+  $('#gsPrev').disabled=GS.step===0;
+  $('#gsNext').textContent = last ? (GS.fromStation?'Valider ▶':'Plonger ▶') : 'Suivant ▶';
+  $('#gear').classList.toggle('last',last);
+  const L=gsOpts(); let h='', idx=0, foc=null;
+  for(const k of st.rows){ const r=GEAR_ROWS.find(r=>r.k===k); if(!r||(r.only&&r.only!==GS.id)) continue;
+    h+=`<div class="gs-row"><span class="gs-lbl">${r.label}</span><div class="gs-opts">`+optsOf(r).map(([v,l])=>{ const i=idx++, lk=optLocked(k,v), on=String(gearVal(r))===String(v); if(i===GS.f) foc={k,v,r};
+      return `<button type="button" class="gs-o${on?' on':''}${lk?' lock':''}${i===GS.f?' foc':''}" data-k="${k}" data-v="${v}">${l}${lk?'<em>qualif</em>':''}</button>`; }).join('')+`</div></div>`; }
+  if(last) h=`<p class="gs-ready">Vérifie ton matériel à gauche, puis à l'eau !</p>`;
+  $('#gsRows').innerHTML=h;
+  // le matériel visé ou choisi ressort sur le banc
+  const sel=foc || (st.rows.length ? (()=>{ const k=st.rows[0], r=GEAR_ROWS.find(r=>r.k===k); return {k, v:gearVal(r), r}; })() : null);
+  GS.hl=sel ? BENCH.items.find(x=>x.userData.item.k===sel.k&&String(x.userData.item.v)===String(sel.v)) : null;
+  if(sel){ const o=optsOf(sel.r).find(o=>String(o[0])===String(sel.v)); $('#gearInfo').innerHTML=`<b>${sel.r.label} : ${o?o[1]:sel.v}${optLocked(sel.k,sel.v)?' · qualif requise':''}</b><span>${sel.r.info?sel.r.info(o?o[0]:sel.v):''}</span>`; }
+  else $('#gearInfo').innerHTML='';
+  $('#gearHint').textContent = lastInput==='pad' ? '◀ ▶ bancs · ▲ ▼ choix · ✕ prendre · △ plonger · ○ retour'
+    : lastInput==='touch' ? 'Touche un choix · Suivant pour passer au banc d\'après'
+    : '← → bancs · ↑ ↓ choix · Espace prendre · Entrée suivant · Échap retour';
 }
+$('#gsRows').addEventListener('click',e=>{ const b=e.target.closest('.gs-o'); if(!b) return; GS.f=-1; gsChoose(b.dataset.k,b.dataset.v); });
+$('#gsRows').addEventListener('pointerover',e=>{ const b=e.target.closest('.gs-o'); if(!b||lastInput==='touch') return; const L=gsOpts(); const i=L.findIndex(o=>o.k===b.dataset.k&&String(o.v)===b.dataset.v); if(i>=0&&i!==GS.f){ GS.f=i; renderGear(); } });
+$('#gsPrev').addEventListener('click',()=>gsStep(-1));
+$('#gsNext').addEventListener('click',()=>gsStep(1));
 function openGear(id,fresh,fromStation){
   initAudio();
   if(!fromStation){ switchLevel(id); $('#title').hidden=true; }
-  GS.id=id; GS.fresh=fresh; GS.fromStation=!!fromStation; GS.row=0;
+  GS.id=id; GS.fresh=fresh; GS.fromStation=!!fromStation; GS.row=0; GS.step=0; GS.f=-1;
   try{ GS.vis=localStorage.getItem('faru-vis-'+id)||(id==='roussay'?'real':'clear'); }catch(e){ GS.vis=id==='roussay'?'real':'clear'; }
   S.mode='gear'; exitLock(); buildBench(id); BENCH.hover=null; renderGear(); $('#gear').hidden=false;
 }
