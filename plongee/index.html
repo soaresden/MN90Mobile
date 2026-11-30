@@ -12,7 +12,7 @@
 <title>Maaya Thila</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=VT323&family=Barlow+Condensed:wght@600;700&display=swap">
 <style>
 /* Layout : plein écran. Scène 3D rendue en 240 lignes puis étirée ; HUD en panneaux pixel sur les bords, carnet et station en surimpression. */
 :root{
@@ -122,6 +122,47 @@ kbd{font-family:var(--f-title);font-size:12px;border:2px solid var(--lagoon);col
 #computer.deep .cp-lim{color:var(--danger)}
 #computer.narc .lcd{animation:narc 2.4s ease-in-out infinite}
 @keyframes narc{50%{transform:translateX(1.5px) skewX(-1deg);filter:blur(.4px)}}
+#arm{position:absolute;left:calc(-70px + env(safe-area-inset-left,0px));bottom:-95px;width:420px;height:170px;border-radius:85px;background:linear-gradient(170deg,#23282e 0%,#121518 55%,#07080a 100%);transform:rotate(-24deg);box-shadow:inset 0 10px 18px rgba(255,255,255,.06);pointer-events:none}
+#arm::after{content:"";position:absolute;left:30px;right:40px;top:58%;height:3px;background:#2f6db3;opacity:.8}
+#watch{position:absolute;left:calc(36px + env(safe-area-inset-left,0px));bottom:calc(40px + env(safe-area-inset-bottom,0px));width:23em;height:23em;font-size:10px;pointer-events:auto;cursor:pointer;transform:rotate(-8deg)}
+#watch .wstrap{position:absolute;left:27%;width:46%;height:4em;background:linear-gradient(90deg,#0f1113,#24282c,#0f1113);border-radius:1.2em}
+#watch .wstrap.t{top:-2.6em} #watch .wstrap.b{bottom:-2.6em}
+#watch .wbtn{position:absolute;right:-.8em;width:1.5em;height:2.6em;background:linear-gradient(90deg,#5d6268,#c3c8cd);border-radius:.45em}
+#watch .b1{top:24%} #watch .b2{top:45%} #watch .b3{top:66%}
+#watch .b2{background:linear-gradient(90deg,#5d6268,#c3c8cd 70%,#7ee08a 70%)}
+#watch .bezel{position:absolute;inset:0;border-radius:50%;padding:1.15em;background:conic-gradient(from 210deg,#53585e,#d0d4d8,#6a6f75,#e2e5e8,#53585e);box-shadow:0 .5em 1.4em rgba(0,0,0,.65)}
+#watch .face{position:relative;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 50% 38%,#11151a,#000 68%);overflow:hidden;color:#fff;font-family:'Barlow Condensed','Arial Narrow',sans-serif;text-align:center;box-shadow:inset 0 0 0 .3em #000}
+#watch svg.arc{position:absolute;inset:0;width:100%;height:100%}
+#watch .w-lbl{font-size:1.2em;letter-spacing:.05em;color:#56c8f5;font-weight:600;line-height:1}
+#watch .w-depthL{position:absolute;top:16%;left:0;right:0}
+#watch .w-depth{position:absolute;top:22%;left:0;right:0;font-size:4.6em;font-weight:700;line-height:1;letter-spacing:-.01em}
+#watch .w-depth small{font-size:.42em;font-weight:600;margin-left:.08em}
+#watch .w-boxes{position:absolute;top:47%;left:8%;right:8%;display:grid;grid-template-columns:1fr auto 1fr;gap:.35em}
+#watch .w-box{border:.15em solid #56616b;border-radius:.7em;padding:.3em .15em .2em;display:flex;flex-direction:column;align-items:center;gap:.1em}
+#watch .w-box b{font-size:2.55em;line-height:1;font-weight:700}
+#watch .w-box.stop{border-color:#f2994a;background:rgba(242,153,74,.12)} #watch .w-box.stop .w-lbl,#watch .w-box.stop b{color:#ffc46b}
+#watch .w-box.safety{border-color:#56c8f5}
+#watch .w-sep{width:.22em;background:repeating-linear-gradient(#56616b 0 .3em,transparent .3em .62em)}
+#watch .w-bot{position:absolute;top:72%;left:16%;right:16%;padding-top:.35em;border-top:.15em solid #56616b;border-radius:45% 45% 0 0/1.2em}
+#watch .w-bot b{display:block;font-size:2.4em;font-weight:700;line-height:1.05}
+#watch .w-bot.alert .w-lbl,#watch .w-bot.alert b{color:#ff6b6b}
+#watch.deep .w-depth{color:#ff8a7a}
+#watch.fast #arcR{animation:blink .35s steps(2) infinite}
+#watch.narc .face{animation:narc 2.4s ease-in-out infinite}
+#wristInfo{position:absolute;left:calc(290px + env(safe-area-inset-left,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));font-size:16px;display:grid;gap:1px;max-width:240px}
+#wristInfo i{font-style:normal;font-family:var(--f-title);font-size:9px;letter-spacing:.08em}
+#wristInfo i.tense{color:var(--sand)} #wristInfo i.panic{color:var(--danger)}
+#wristInfo b{font-weight:400;font-variant-numeric:tabular-nums}
+#wristInfo .arrow{display:inline-block;color:var(--sand)}
+.touch #arm{display:none}
+.touch #watch{left:calc(10px + env(safe-area-inset-left,0px));top:calc(14px + env(safe-area-inset-top,0px));bottom:auto;font-size:7.4px;transform:none}
+.touch #wristInfo{left:calc(10px + env(safe-area-inset-left,0px));top:calc(210px + env(safe-area-inset-top,0px));bottom:auto;font-size:13px;max-width:200px}
+@media (pointer:coarse) and (orientation:landscape) and (max-height:520px){
+  .touch #watch{font-size:6px;top:calc(10px + env(safe-area-inset-top,0px))}
+  .touch #wristInfo{top:calc(160px + env(safe-area-inset-top,0px));font-size:11px;padding:2px 6px;max-width:170px}
+}
+#mask{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .35s}
+#mask.on{opacity:1}
 #inflator{position:absolute;right:calc(10px + env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));width:236px;display:grid;grid-template-columns:1fr 1fr;gap:6px;pointer-events:auto}
 #inflator .bcd{grid-column:1/3;display:flex;gap:8px;align-items:stretch;background:var(--panel);border:2px solid var(--line);padding:6px 8px;box-shadow:3px 3px 0 #000}
 .bcd-bar{width:16px;height:44px;border:2px solid var(--line);background:#01090e;position:relative}
@@ -294,21 +335,35 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
 <div id="app">
   <canvas id="view" aria-label="Vue sous-marine en 3D de l'atoll"></canvas>
 
+  <svg id="mask" viewBox="0 0 160 90" preserveAspectRatio="none" aria-hidden="true">
+    <defs><filter id="mblur" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="1.8"/></filter></defs>
+    <path fill="#03070a" fill-opacity=".93" filter="url(#mblur)" fill-rule="evenodd" d="M-12 -12 H172 V102 H-12 Z M16 13 Q16 6 25 6 H135 Q144 6 144 13 L147 50 Q148 66 132 70 L101 77 Q91 79 87 70 Q80 61 73 70 Q69 79 59 77 L28 70 Q12 66 13 50 Z"/>
+    <path fill="none" stroke="#1d262c" stroke-width="1.6" opacity=".8" d="M16 13 Q16 6 25 6 H135 Q144 6 144 13 L147 50 Q148 66 132 70 L101 77 Q91 79 87 70 Q80 61 73 70 Q69 79 59 77 L28 70 Q12 66 13 50 Z"/>
+  </svg>
+
   <div id="hud" hidden>
     <div class="col-left">
       <div class="panel" id="objective"></div>
     </div>
-    <div id="computer" aria-label="Ordinateur de plongée">
-      <div class="lcd">
-        <div class="cp-top"><span class="cp-lbl">PROF</span><span class="cp-depth" id="cpDepth">0,0</span><span class="cp-u">m</span><span class="cp-asc" id="cpAsc"></span></div>
-        <div class="cp-row"><span>MAX <b id="cpMax">0,0</b></span><span>DURÉE <b id="cpTime">0'</b></span><span><b id="cpTemp">14°C</b></span></div>
-        <div class="cp-deco" id="cpDeco">SANS PALIER 99'</div>
-        <div class="cp-row"><span id="cpGas">AIR</span><span>PpO₂ <b id="cpPpo2">0,21</b></span><span id="cpClock">09:00</span></div>
-        <div class="cp-row"><span class="cp-t" id="cpMain">12 L <b>200</b> bar</span><span class="cp-t" id="cpPony">PONY <b>200</b></span></div>
-        <div class="cp-row"><span>♥ <b id="cpHr">62</b> <i id="cpHrS">CALME</i></span><span>SANTÉ <b id="cpHp">100</b></span></div>
-        <div class="cp-row cp-nav"><span class="arrow" id="arStation">▲</span><span id="cpZone">Surface</span><span id="dStation">0 m</span></div>
-        <div class="cp-lim" id="cpLim">N1 20 m</div>
-      </div>
+    <div id="arm" aria-hidden="true"></div>
+    <div id="watch" role="button" tabindex="-1" aria-label="Ordinateur de plongée : touche M pour changer l'écran du bas">
+      <div class="wstrap t"></div><div class="wstrap b"></div>
+      <div class="wbtn b1"></div><div class="wbtn b2"></div><div class="wbtn b3"></div>
+      <div class="bezel"><div class="face">
+        <svg class="arc" viewBox="0 0 200 200" aria-hidden="true">
+          <path id="arcR" fill="none" stroke="#eb5757" stroke-width="9"/><path id="arcO" fill="none" stroke="#f2994a" stroke-width="9"/><path id="arcB" fill="none" stroke="#2d9cdb" stroke-width="9"/>
+          <g id="arcMark"><path d="M0 -7 L6 4 L-6 4 Z" fill="#fff"/></g>
+        </svg>
+        <div class="w-lbl w-depthL">DEPTH</div>
+        <div class="w-depth"><span id="wDepth">0.0</span><small>m</small></div>
+        <div class="w-boxes"><div class="w-box" id="wDecoBox"><span class="w-lbl" id="wDecoL">NO DECO</span><b id="wDecoV">99'</b></div><div class="w-sep"></div><div class="w-box"><span class="w-lbl">DIVE TIME</span><b id="wTime">0'00</b></div></div>
+        <div class="w-bot" id="wBot"><span class="w-lbl" id="wBotL">TEMPERATURE</span><b id="wBotV">14 °C</b></div>
+      </div></div>
+    </div>
+    <div id="wristInfo" class="panel">
+      <div><span class="ico">♥</span> <b id="cpHr">62</b> <i id="cpHrS">CALME</i> · santé <b id="cpHp">100</b></div>
+      <div id="cpZone">Surface</div>
+      <div><span class="arrow" id="arStation">▲</span> club <b id="dStation">0 m</b> · <span id="cpLim">N1 20 m</span></div>
     </div>
     <div id="inflator" aria-label="Gilet stabilisateur">
       <div class="bcd"><div class="bcd-bar"><i id="bcdFill"></i></div><div class="bcd-txt"><span class="lbl">GILET</span><b id="bcdNet">flotte</b></div></div>
@@ -393,8 +448,8 @@ h1{font-family:var(--f-title);font-weight:700;font-size:clamp(34px,8.5vw,84px);l
         </div>
       </div>
       <div class="ctrls">
-        <div class="panel"><h3>CLAVIER + SOURIS</h3><p>ZQSD / WASD palmer · Maj palmage rapide · Espace sauter, puis gonfler la stab · P purger · C palmer vers le bas · X pony · B flash · F ou clic maintenu scanner · E action · L lampe · V visibilité · Tab carnet</p></div>
-        <div class="panel"><h3>MANETTE PLAYSTATION</h3><p>Sticks palmer / regarder · L3 palmage rapide · R2 / L2 palmer haut / bas · ▲ gonfler · ▼ purger · ◀ pony · ▶ flash · R1 scanner · ✕ action · □ lampe · △ carnet</p></div>
+        <div class="panel"><h3>CLAVIER + SOURIS</h3><p>ZQSD / WASD palmer · Maj palmage rapide · Espace sauter, puis gonfler la stab · P purger · C palmer vers le bas · X pony · B flash · R ou clic maintenu scanner · E action · F lampe · M écran de l'ordi · V visibilité · Tab carnet</p></div>
+        <div class="panel"><h3>MANETTE PLAYSTATION</h3><p>Sticks palmer / regarder · L3 palmage rapide · R2 / L2 palmer haut / bas · ▲ gonfler · ▼ purger · ◀ pony · ▶ flash · R1 scanner · L1 écran de l'ordi · ✕ action · □ lampe · △ carnet</p></div>
         <div class="panel"><h3>TACTILE</h3><p>Pouce gauche nager · glisser à droite pour regarder · boutons à l'écran</p></div>
       </div>
 
@@ -1559,8 +1614,8 @@ function startDiveGear(full){
 function refillTanks(){ DV.main=200; if(hasPony()) DV.pony=200; DV.src='main'; }
 function desat(hours){ tissueStep(DV.t,1.013,.7902,hours*60); }
 function curBar(){ return DV.src==='pony' ? DV.pony : DV.main; }
-function inflate(dt,d){ if(DV.main<=1) return; const L=1.6*pAmb(d)*dt; DV.bcd=Math.min(18*pAmb(d),DV.bcd+L); DV.main=Math.max(0,DV.main-L/GEAR.tank); if(!DV.inflSnd||wt-DV.inflSnd>.25){ DV.inflSnd=wt; tone(180,.18,'sawtooth',.025,1.4); } }
-function purge(dt,d){ if(DV.bcd<=0) return; DV.bcd=Math.max(0,DV.bcd-3.2*pAmb(d)*dt); if(!DV.purgeSnd||wt-DV.purgeSnd>.3){ DV.purgeSnd=wt; for(let i=0;i<3;i++) tone(R(300,600),.08,'sine',.03,2,i*.05); } }
+function inflate(dt,d){ if(DV.main<=1) return; const L=1.6*pAmb(d)*dt; DV.bcd=Math.min(18*pAmb(d),DV.bcd+L); DV.main=Math.max(0,DV.main-L/GEAR.tank); if(!DV.inflSnd||wt-DV.inflSnd>.28){ DV.inflSnd=wt; sfx.inflateSnd(); } }
+function purge(dt,d){ if(DV.bcd<=0) return; DV.bcd=Math.max(0,DV.bcd-3.2*pAmb(d)*dt); pbPurge(); if(!DV.purgeSnd||wt-DV.purgeSnd>.38){ DV.purgeSnd=wt; sfx.purgeSnd(); } }
 function switchSrc(){
   if(!hasPony()){ toast("Pas de pony dans ton matériel."); return; }
   DV.src = DV.src==='main' ? 'pony' : 'main'; tone(500,.06,'square',.04); tone(700,.06,'square',.04,0,.07);
@@ -1581,7 +1636,7 @@ function diveTick(dt){
   if(DV.inDive){ DV.diveT+=dm; DV.maxD=Math.max(DV.maxD,d); if(!under){ DV.surfT+=dm; if(DV.surfT>5){ endDive(); } } }
   // consommation : 18 L/min au calme, plus quand le cœur s'emballe, qu'on palme vite ou qu'on a froid
   const chill=chillFactor(d);
-  const sac=SAC0*Math.pow(Math.max(.7,S.heart/68),1.15)*(S.sprint?1.5:1)*(1+chill*.25)*(S.up.rebreather?.33:1);
+  const sac=SAC0*Math.pow(Math.max(.7,S.heart/68),1.15)*(S.sprint?1.9:1)*(1+chill*.25)*(S.up.rebreather?.33:1);
   if(under){
     const L=sac*pamb*dm;
     if(DV.src==='main'){ if(DV.main>0) DV.main=Math.max(0,DV.main-L/GEAR.tank); }
@@ -1630,6 +1685,23 @@ function endDive(){
 // --- conséquences : panne d'air, plafond crevé, paliers omis, hyperoxie, narcose, remontée rapide ---
 function diveRules(dt,d){
   const under=P.y<-.5;
+  // l'ordinateur bippe : remontée rapide, plafond, PpO2, profondeur max ; événements de palier
+  DV.beepT=(DV.beepT||0)-dt; let pat=null; const lim=depthLimit(), owedNow=DV.plan&&DV.plan.length;
+  if(under && DV.asc>17) pat=[3,.38]; else if(under && DV.asc>12) pat=[2,.8];
+  else if(owedNow && under && d<DV.ceil-1) pat=['long',1.3];
+  else if(DV.ppo2>1.6) pat=[3,.7]; else if(DV.ppo2>1.4) pat=[1,2.2];
+  else if(under && d>lim+.5) pat=[2,2.2];
+  if(pat && DV.beepT<=0){ DV.beepT=pat[1]; if(pat[0]==='long') sfx.cbeep(1,.55); else sfx.cbeep(pat[0]); }
+  if(DV.inDive){
+    const n=owedNow?DV.plan.length:0, ndl=DV.ndl;
+    if(DV.prevN!==undefined){
+      if(n>DV.prevN && DV.prevN===0){ sfx.cbeep(3,.12); toast('Ordinateur : palier obligatoire !','warn'); }
+      else if(n<DV.prevN){ sfx.cbeep(2,.1); toast(n?'Palier terminé : remonte doucement au suivant.':'Paliers terminés : remontée lente vers la surface.'); }
+      if(!n && ndl<=3 && DV.prevNdl>3){ sfx.cbeep(2); toast('Ordinateur : moins de 3 min sans palier.','warn'); }
+    }
+    DV.prevN=n; DV.prevNdl=ndl;
+    if(DV.safety>=3 && !DV.safetyDone){ DV.safetyDone=true; sfx.cbeep(2,.1); toast('Palier de sécurité terminé.'); }
+  } else { DV.prevN=undefined; DV.safetyDone=false; }
   // air
   if(under && curBar()<=0){
     S.hp-=10*dt; S.lastHurt=S.time; postMat.uniforms.uDamage.value=Math.max(postMat.uniforms.uDamage.value,.5);
@@ -1659,6 +1731,22 @@ function diveRules(dt,d){
 }
 
 const flashL=new THREE.PointLight(0xffffff,0,14,1.5); flashL.position.set(.3,.2,.3); camera.add(flashL);
+// lampe tenue à droite, et son faisceau dans l'eau
+const lampModel=new THREE.Group();
+lampModel.add(mesh([part(G.cyl10,[.09,.1,.11],M(0,0,0,Math.PI/2,0,0,.032,.24,.032)),part(G.cyl10,[.22,.23,.25],M(0,0,-.125,Math.PI/2,0,0,.043,.035,.043)),part(G.box,[.06,.06,.07],M(0,-.045,.05,0,0,0,.045,.05,.11)),part(G.box,[.15,.15,.17],M(0,-.09,.07,.3,0,0,.07,.07,.07))]));
+const lampLens=new THREE.Mesh(new THREE.CircleGeometry(.036,10),new THREE.MeshBasicMaterial({color:0x332e22})); lampLens.position.z=-.144; lampModel.add(lampLens);
+const beamMat=new THREE.MeshBasicMaterial({color:0xfff0c8,transparent:true,opacity:.075,blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide});
+const beamGeo=new THREE.ConeGeometry(1.6,9,18,1,true); beamGeo.translate(0,-4.5,0); beamGeo.rotateX(Math.PI/2);
+const beam=new THREE.Mesh(beamGeo,beamMat); beam.position.z=-.15; beam.rotation.y=-.04; lampModel.add(beam);
+lampModel.position.set(.27,-.24,-.52); lampModel.rotation.set(.1,-.06,0); lampModel.visible=false; camera.add(lampModel);
+// bulles perso : purge du gilet et expiration
+const PB={n:260, arr:new Float32Array(260*3), p:[], i:0};
+for(let i=0;i<PB.n;i++){ PB.p.push({x:0,y:-999,z:0,vx:0,vy:0,vz:0,life:0}); PB.arr[i*3+1]=-999; }
+{ const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(PB.arr,3)); PB.pts=new THREE.Points(g,new THREE.PointsMaterial({color:0xeefaff,size:.03,transparent:true,opacity:.85,depthWrite:false})); PB.pts.frustumCulled=false; scene.add(PB.pts); }
+function pbSpawn(n,ox,oy,oz,spread,vy){ for(let k=0;k<n;k++){ const b=PB.p[PB.i]; PB.i=(PB.i+1)%PB.n; b.x=ox+R(-spread,spread); b.y=oy+R(-spread,spread)*.5; b.z=oz+R(-spread,spread); b.vx=R(-.12,.12); b.vy=vy*R(.7,1.3); b.vz=R(-.12,.12); b.life=R(1.6,3.2); } }
+function pbPurge(){ if(P.y>-.4) return; const sx=-right.x*.32+fwd.x*.32, sz=-right.z*.32+fwd.z*.32; pbSpawn(3,P.x+sx,P.y+.08,P.z+sz,.05,.9); }
+function pbExhale(n){ for(const s of [-1,1]) pbSpawn(n/2|0,P.x+right.x*.2*s+fwd.x*.22,P.y-.12,P.z+right.z*.2*s+fwd.z*.22,.04,.8); }
+function pbUpdate(dt){ for(let i=0;i<PB.n;i++){ const b=PB.p[i]; if(b.life<=0) continue; b.vy+=.7*dt; b.x+=b.vx*dt+Math.sin(wt*6+i)*.002; b.y+=b.vy*dt; b.z+=b.vz*dt; b.life-=dt; if(b.y>-.05||b.life<=0){ b.life=0; b.y=-999; } PB.arr[i*3]=b.x; PB.arr[i*3+1]=b.y; PB.arr[i*3+2]=b.z; } PB.pts.geometry.attributes.position.needsUpdate=true; }
 
 /* ================= état de la partie ================= */
 const S = {
@@ -1668,7 +1756,7 @@ const S = {
 };
 const P=new V3(0,-.3,60), vel=new V3();
 let yaw=0, pitch=-.1;
-const speed = () => (S.up.fins?2.4:2)*(S.sprint?1.6:1);   // palmage : 2 m/s à l'écran = 30 m/min en temps de plongée
+const speed = () => (S.up.fins?2.4:2)*(S.sprint?2.4:1);   // palmage : 2 m/s à l'écran = 30 m/min en temps de plongée
 const depthLimit = () => S.up[LV.deepUp] ? LV.deepDepth : LV.baseDepth;
 const ctx = {daylight:1, night:false, dawn:false, dark:false, lampW:false, bubbles:.3, heart:62};
 
@@ -1701,6 +1789,14 @@ const sfx = {
   scanTick(){ tone(1400,.03,'square',.03); },
   scanDone(){ tone(880,.08,'square',.07); tone(1320,.12,'square',.06,0,.08); },
   newSp(){ [523,659,784,1046].forEach((f,i)=>tone(f,.14,'triangle',.08,0,i*.08)); },
+  noise(dur,type,freq,gain,q=.8,delay=0){ if(!actx) return; const len=Math.floor(actx.sampleRate*dur), buf=actx.createBuffer(1,len,actx.sampleRate), dd=buf.getChannelData(0);
+    for(let i=0;i<len;i++) dd[i]=(Math.random()*2-1)*Math.min(1,i/400)*Math.min(1,(len-i)/1500);
+    const src=actx.createBufferSource(); src.buffer=buf; const f=actx.createBiquadFilter(); f.type=type; f.frequency.value=freq; f.Q.value=q; const g=actx.createGain(); g.gain.value=gain;
+    src.connect(f); f.connect(g); g.connect(master); src.start(actx.currentTime+delay); },
+  inhale(){ this.noise(.75,'bandpass',2600,.09,1.4); },
+  purgeSnd(){ this.noise(.4,'bandpass',650,.42,.7); for(let i=0;i<5;i++) tone(R(220,520),.08,'sine',.045,2.4,i*.06); },
+  inflateSnd(){ this.noise(.3,'highpass',3200,.16,.7); },
+  cbeep(n=1,len=.08){ for(let i=0;i<n;i++) tone(3150,len,'square',.05,0,i*(len+.07)); },
   bubbles(n=3){ for(let i=0;i<n;i++) tone(R(250,420),.12,'sine',.05,3,i*.07+R(0,.05)); },
   hurt(){ tone(90,.35,'sawtooth',.18,.5); },
   warn(){ tone(880,.09,'square',.06); tone(880,.09,'square',.06,0,.18); },
@@ -1720,9 +1816,8 @@ const sfx = {
 const H = {
   hud:$('#hud'), obj:$('#objective'), side:$('#side'), card:$('#card'), prompt:$('#prompt'), toasts:$('#toasts'),
   scanBox:$('#scanBox'), scanLabel:$('#scanLabel'), scanProg:$('#scanProg'), lockhint:$('#lockhint'),
-  comp:$('#computer'), cpDepth:$('#cpDepth'), cpAsc:$('#cpAsc'), cpMax:$('#cpMax'), cpTime:$('#cpTime'), cpTemp:$('#cpTemp'), cpDeco:$('#cpDeco'),
-  cpGas:$('#cpGas'), cpPpo2:$('#cpPpo2'), cpClock:$('#cpClock'), cpMain:$('#cpMain'), cpPony:$('#cpPony'), cpHr:$('#cpHr'), cpHrS:$('#cpHrS'), cpHp:$('#cpHp'),
-  cpZone:$('#cpZone'), cpLim:$('#cpLim'), arSt:$('#arStation'), dSt:$('#dStation'),
+  comp:$('#watch'), wDepth:$('#wDepth'), wDecoBox:$('#wDecoBox'), wDecoL:$('#wDecoL'), wDecoV:$('#wDecoV'), wTime:$('#wTime'), wBot:$('#wBot'), wBotL:$('#wBotL'), wBotV:$('#wBotV'), arcMark:$('#arcMark'),
+  cpHr:$('#cpHr'), cpHrS:$('#cpHrS'), cpHp:$('#cpHp'), cpZone:$('#cpZone'), cpLim:$('#cpLim'), arSt:$('#arStation'), dSt:$('#dStation'),
   bcdFill:$('#bcdFill'), bcdNet:$('#bcdNet'), accLamp:$('#accLamp'), accFlash:$('#accFlash'), accSrc:$('#accSrc')
 };
 const cache={};
@@ -1737,7 +1832,7 @@ let lastInput='kb';
 const isTouch=(window.matchMedia && matchMedia('(pointer: coarse)').matches) || ('ontouchstart' in window);
 if(isTouch){ document.body.classList.add('touch'); lastInput='touch'; }
 const G_ACT = () => lastInput==='pad' ? '✕' : lastInput==='touch' ? 'ACTION' : 'E';
-const G_SCAN = () => lastInput==='pad' ? 'R1' : lastInput==='touch' ? 'SCANNER' : 'F';
+const G_SCAN = () => lastInput==='pad' ? 'R1' : lastInput==='touch' ? 'SCANNER' : 'R';
 const fmtClock = h => `${String(Math.floor(h)).padStart(2,'0')}:${String(Math.floor((h%1)*60)).padStart(2,'0')}`;
 const period = h => h<5 ? 'Nuit' : h<7.5 ? 'Aube' : h<17.5 ? 'Jour' : h<19.6 ? 'Crépuscule' : 'Nuit';
 const nSp = () => Object.keys(S.carnet).length, nObs = () => Object.keys(S.obs).length;
@@ -1778,36 +1873,43 @@ function setVis(id,quiet){ S.visMode=id; try{ localStorage.setItem('faru-vis-'+L
 function cycleVis(){ const i=VIS_OPTS.findIndex(o=>o.id===visOpt().id); setVis(VIS_OPTS[(i+1)%VIS_OPTS.length].id); }
 function arrowAngle(tx,tz){ const ty=Math.atan2(-(tx-P.x),-(tz-P.z)); let r=ty-yaw; r=Math.atan2(Math.sin(r),Math.cos(r)); return -r; }
 function heartState(){ return S.heart<85 ? ['CALME',''] : S.heart<115 ? ['TENDU','tense'] : ['PANIQUE','panic']; }
+(function(){ const Pp=(a,r=92)=>[100+r*Math.sin(a*Math.PI/180),100-r*Math.cos(a*Math.PI/180)];
+  const arc=(a0,a1)=>{ const [x0,y0]=Pp(a0),[x1,y1]=Pp(a1); return `M${x0.toFixed(1)} ${y0.toFixed(1)} A92 92 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`; };
+  $('#arcR').setAttribute('d',arc(-140,-101)); $('#arcO').setAttribute('d',arc(-99,-61)); $('#arcB').setAttribute('d',arc(-59,45)); })();
+const WPAGES=['temp','tank','gas','heading','heart'];
+function cycleWatch(){ S.wpage=((S.wpage||0)+1)%WPAGES.length; tone(2900,.035,'square',.035); }
+$('#watch').addEventListener('pointerdown',e=>{ e.preventDefault(); if(S.mode==='play') cycleWatch(); });
 function updateHUD(){
   const d=Math.max(0,-P.y), lim=depthLimit(), fr=n=>n.toFixed(1).replace('.',',');
-  setText(H.cpDepth,'d',fr(d));
-  const asc=DV.asc; setText(H.cpAsc,'asc', asc>17?'▲▲▲':asc>10?'▲▲':asc>4?'▲':asc<-4?'▼':'');
-  const ac='cp-asc'+(asc>17?' bad':asc>12?' warn':''); if(cache.ac!==ac){ cache.ac=ac; H.cpAsc.className=ac; }
-  setText(H.cpMax,'mx',fr(DV.inDive?DV.maxD:0));
-  setText(H.cpTime,'tm',`${Math.floor(DV.inDive?DV.diveT:0)}'`);
-  setText(H.cpTemp,'tp',`${Math.round(LV.temp(d))}°C`);
-  let deco, cls='';
-  if(DV.plan && DV.plan.length){ const [st,mn]=DV.plan[0], tot=DV.plan.reduce((a,b)=>a+b[1],0); deco=`PALIER ${st} m · ${Math.ceil(mn)}' <small>DTR ${Math.ceil(tot+DV.maxD/15)}'</small>`; cls='stop'; }
-  else if(GEAR.algo==='mn90' && DV.mn && DV.mn.err){ deco='HORS TABLE'; cls='stop'; }
-  else if(DV.inDive && DV.maxD>10 && d>=2.5 && d<=6.5 && DV.safety<3){ deco=`PALIER DE SÉCURITÉ · ${Math.ceil((3-DV.safety)*60)} s`; cls='safety'; }
-  else deco=`${GEAR.algo==='mn90'?'MN90':'GF 85'} · SANS PALIER ${DV.inDive?Math.min(99,DV.ndl):99}'`;
-  setHTML(H.cpDeco,'deco',deco); if(cache.dc!==cls){ cache.dc=cls; H.cpDeco.className='cp-deco '+cls; }
-  setText(H.cpGas,'gas', DV.src==='pony' ? (GEAR.pony==='ean50'?'PONY NX50':'PONY AIR') : MIXES[GEAR.mix].label.toUpperCase());
-  setText(H.cpPpo2,'pp',DV.ppo2.toFixed(2).replace('.',','));
-  const pc=DV.ppo2>1.6?'bad':DV.ppo2>1.4?'warn':''; if(cache.pc!==pc){ cache.pc=pc; H.cpPpo2.className=pc; }
-  setText(H.cpClock,'clk',fmtClock(S.tod));
-  setHTML(H.cpMain,'main',`${GEAR.tank} L <b>${Math.ceil(DV.main)}</b> bar`);
-  const mc='cp-t'+(DV.src==='main'?' on':'')+(DV.main<50?' low':''); if(cache.mc!==mc){ cache.mc=mc; H.cpMain.className=mc; }
-  if(hasPony()){ setHTML(H.cpPony,'pony',`PONY <b>${Math.ceil(DV.pony)}</b>`); const pc2='cp-t'+(DV.src==='pony'?' on':'')+(DV.pony<50?' low':''); if(cache.pc2!==pc2){ cache.pc2=pc2; H.cpPony.className=pc2; } if(H.cpPony.hidden) H.cpPony.hidden=false; }
-  else if(!H.cpPony.hidden) H.cpPony.hidden=true;
+  setText(H.wDepth,'d',d.toFixed(1));
+  // arc : vitesse de remontée (bleu ≤ 10 m/min, orange ≤ 15, rouge au-delà)
+  const asc=Math.max(0,DV.asc), a = asc<10 ? 45-105*asc/10 : asc<15 ? -60-40*(asc-10)/5 : Math.max(-140,-100-40*(asc-15)/5);
+  const ar=a*Math.PI/180, tr=`translate(${(100+80*Math.sin(ar)).toFixed(1)} ${(100-80*Math.cos(ar)).toFixed(1)}) rotate(${a.toFixed(0)})`;
+  if(cache.tr!==tr){ cache.tr=tr; H.arcMark.setAttribute('transform',tr); }
+  let dl='NO DECO', dv=`${DV.inDive?Math.min(99,DV.ndl):99}'`, dc='';
+  if(DV.plan && DV.plan.length){ const [st,mn]=DV.plan[0]; dl='DECO STOP'; dv=`${st}m ${Math.ceil(mn)}'`; dc='stop'; }
+  else if(GEAR.algo==='mn90' && DV.mn && DV.mn.err){ dl='OUT OF TABLE'; dv='—'; dc='stop'; }
+  else if(DV.inDive && DV.maxD>10 && d>=2.5 && d<=6.5 && DV.safety<3){ const sec=Math.ceil((3-DV.safety)*60); dl='SAFETY STOP'; dv=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`; dc='safety'; }
+  setText(H.wDecoL,'dl',dl); setText(H.wDecoV,'dv',dv); if(cache.dc!==dc){ cache.dc=dc; H.wDecoBox.className='w-box '+dc; }
+  const ts=Math.floor((DV.inDive?DV.diveT:0)*60); setText(H.wTime,'tm',`${Math.floor(ts/60)}'${String(ts%60).padStart(2,'0')}`);
+  let pg=WPAGES[S.wpage||0], alert=false;
+  if(P.y<-.5 && curBar()<60){ pg='tank'; alert=curBar()<50; }
+  if(DV.ppo2>1.4){ pg='gas'; alert=true; }
+  let bl,bv;
+  if(pg==='temp'){ bl='TEMPERATURE'; bv=`${Math.round(LV.temp(d))} °C`; }
+  else if(pg==='tank'){ bl=DV.src==='pony'?'PONY':`TANK ${GEAR.tank} L`; bv=`${Math.ceil(curBar())} bar`; }
+  else if(pg==='gas'){ bl=(DV.src==='pony'?(GEAR.pony==='ean50'?'NX50':'AIR'):(GEAR.mix==='air'?'AIR':MIXES[GEAR.mix].label.replace('Nitrox ','NX')))+' · PO2'; bv=DV.ppo2.toFixed(2); }
+  else if(pg==='heading'){ bl='HEADING'; bv=`${Math.round(((-yaw*180/Math.PI)%360+360)%360)}°`; }
+  else { bl='HEART RATE'; bv=`${Math.round(S.heart)} bpm`; }
+  setText(H.wBotL,'bl',bl); setText(H.wBotV,'bv',bv); const bc='w-bot'+(alert?' alert':''); if(cache.bc!==bc){ cache.bc=bc; H.wBot.className=bc; }
   setText(H.cpHr,'hr',String(Math.round(S.heart)));
   const [hs,hc]=heartState(); if(cache.hs!==hs){ cache.hs=hs; H.cpHrS.textContent=hs; H.cpHrS.className=hc; }
   setText(H.cpHp,'hp',String(Math.ceil(S.hp)));
   setText(H.cpZone,'zone',zoneName());
   H.arSt.style.transform=`rotate(${arrowAngle(LV.station.x,LV.station.z)}rad)`;
   setText(H.dSt,'dst',Math.round(Math.hypot(P.x-LV.station.x,P.z-LV.station.z))+' m');
-  setText(H.cpLim,'lim',`${LV.id==='roussay'?(S.up.n2?'NIVEAU 2':'NIVEAU 1'):'QUALIF'} ${lim} m${DV.narc>.15?' · NARCOSE':''}${DV.ppo2>1.6?' · PpO₂ !':''}`);
-  H.comp.classList.toggle('deep', d>lim); H.comp.classList.toggle('narc', DV.narc>.15);
+  setText(H.cpLim,'lim',`${LV.id==='roussay'?(S.up.n2?'N2':'N1'):'qualif'} ${lim} m${DV.narc>.15?' · narcose':''}`);
+  H.comp.classList.toggle('deep', d>lim); H.comp.classList.toggle('narc', DV.narc>.15); H.comp.classList.toggle('fast', DV.asc>15);
   H.bcdFill.style.height=(clamp(bcdV(d)/18,0,1)*100).toFixed(0)+'%';
   const nb=GEAR.bcd==='real'?netBuoy(d):0;
   setText(H.bcdNet,'net', GEAR.bcd!=='real' ? 'assisté' : P.y>-.5 ? (nb>0?'tu flottes':'tu coules') : Math.abs(nb)<.6 ? 'équilibré' : nb>0 ? `+${fr(nb)} kg ↑` : `${fr(nb)} kg ↓`);
@@ -1895,7 +1997,7 @@ function buy(u){
   if(S.up[u.id]){ sfx.deny(); return; }
   if(S.pr<u.cost){ sfx.deny(); toast(`Il faut ${u.cost} PR pour : ${u.name}. Scanne de nouvelles espèces.`,'warn'); return; }
   S.pr-=u.cost; S.up[u.id]=true; sfx.buy(); toast('Équipement acquis : '+u.name);
-  if(u.id==='red') toast('L pour passer de la lumière blanche à la rouge.');
+  if(u.id==='red') toast('F pour passer de la lumière blanche à la rouge.');
   renderStation(); renderSide(); save();
 }
 function waitUntil(h){
@@ -2016,7 +2118,8 @@ addEventListener('keydown',e=>{
   if(S.mode==='play'){
     if(e.code==='KeyE'||e.code==='Enter') interact();
     else if(e.code==='Tab') openCarnet();
-    else if(e.code==='KeyL') cycleLamp();
+    else if(e.code==='KeyL'||e.code==='KeyF') cycleLamp();
+    else if(e.code==='KeyM') cycleWatch();
     else if(e.code==='KeyV') cycleVis();
     else if(e.code==='KeyX') switchSrc();
     else if(e.code==='KeyB') toggleFlash();
@@ -2092,11 +2195,11 @@ function pollPad(dt){
   if(!gp){ pad.mx=pad.my=pad.lx=pad.ly=pad.up=pad.down=0; pad.scan=pad.infl=pad.purge=pad.sprint=false; return; }
   const dz=v=>Math.abs(v)<.16?0:v, btn=i=>!!(gp.buttons[i]&&gp.buttons[i].pressed), val=i=>gp.buttons[i]?gp.buttons[i].value:0;
   pad.mx=dz(gp.axes[0]||0); pad.my=dz(gp.axes[1]||0); pad.lx=dz(gp.axes[2]||0); pad.ly=dz(gp.axes[3]||0);
-  pad.up=val(7); pad.down=val(6); pad.scan=btn(5)||btn(4); pad.infl=S.mode==='play'&&btn(12); pad.purge=S.mode==='play'&&btn(13); pad.sprint=btn(10);
+  pad.up=val(7); pad.down=val(6); pad.scan=btn(5); pad.infl=S.mode==='play'&&btn(12); pad.purge=S.mode==='play'&&btn(13); pad.sprint=btn(10);
   const pressed=i=>btn(i)&&!padPrev[i];
   if(pad.mx||pad.my||pad.lx||pad.ly||gp.buttons.some(b=>b.pressed)){ if(lastInput!=='pad'){ lastInput='pad'; if(S.mode==='station') renderStation(); if(S.mode==='carnet') renderCarnet(); } }
   if(S.mode==='play'){
-    if(pressed(0)) interact(); if(pressed(3)||pressed(9)) openCarnet(); if(pressed(2)) cycleLamp(); if(pressed(14)) switchSrc(); if(pressed(15)) toggleFlash();
+    if(pressed(0)) interact(); if(pressed(3)||pressed(9)) openCarnet(); if(pressed(2)) cycleLamp(); if(pressed(14)) switchSrc(); if(pressed(15)) toggleFlash(); if(pressed(4)) cycleWatch();
   } else if(S.mode==='station'){
     padRepeat-=dt; let d=0;
     if(pressed(12)) d=-1; else if(pressed(13)) d=1; else if(Math.abs(pad.my)>.6&&padRepeat<=0){ d=pad.my<0?-1:1; padRepeat=.25; }
@@ -2483,7 +2586,7 @@ function updateSurvival(dt){
   const {d, chill}=diveTick(dt), lim=depthLimit();
   S.maxDepth=Math.max(S.maxDepth,d);
   // le cœur : c'est ici que la peur, l'effort et le froid se lisent
-  let target=60+clamp(Math.hypot(vel.x,vel.z)/speed(),0,1)*25+(S.sprint?18:0);
+  let target=60+clamp(Math.hypot(vel.x,vel.z)/speed(),0,1)*25+(S.sprint?32:0);
   if(threatNear) target+=55; else if(sharkNear) target+=12;
   if(ctx.dark && S.lamp==='off' && d>8) target+=14;
   if(curBar()<50) target+=20;
@@ -2501,7 +2604,8 @@ function updateSurvival(dt){
   if(S.time-S.lastHurt>5 && (P.y>-.5 || curBar()>0)) S.hp=Math.min(100,S.hp+2.5*dt);
   if(S.hp<=0){ die(curBar()<=0 ? "Panne d'air." : 'Blessure.'); return; }
   // bulles et battements de cœur
-  S.breath-=dt; if(P.y<-.5 && S.breath<=0 && curBar()>0){ S.breath=60/Math.max(40,S.heart)*3.5; if(!S.up.rebreather) sfx.bubbles(S.heart>110?5:3); }
+  S.breath-=dt; if(P.y<-.5 && S.breath<=0 && curBar()>0){ S.breath=60/Math.max(40,S.heart)*3.5*(S.sprint?.7:1); sfx.inhale(); S.exhale=.95; }
+  if(S.exhale>0){ S.exhale-=dt; if(S.exhale<=0 && P.y<-.5 && !S.up.rebreather){ sfx.bubbles(S.heart>110?5:3); pbExhale(S.heart>110?16:10); } }
   if(S.heart>100){ S.beat=(S.beat||0)-dt; if(S.beat<=0){ S.beat=60/S.heart; sfx.beat(); } }
   if(S.deck==='wait'){ setHTML(H.prompt,'prompt',`<kbd>${G_JUMP()}</kbd>Saut droit (gilet gonflé)`); H.prompt.hidden=false; }
   else if(nearStation()){ setHTML(H.prompt,'prompt',`<kbd>${G_ACT()}</kbd>${LV.stationLabel}`); H.prompt.hidden=false; } else if(!H.prompt.hidden) H.prompt.hidden=true;
@@ -2539,13 +2643,20 @@ function frame(){
   // réfraction : sous l'eau, le masque grossit tout d'un tiers (indice 1,33) et resserre le champ de vision
   { const tf = camera.position.y<0 ? 54 : 68; if(Math.abs(camera.fov-tf)>.05){ camera.fov+=(tf-camera.fov)*Math.min(1,dt*6); camera.updateProjectionMatrix(); } }
   flashL.intensity = DV.flash && S.mode==='play' && (wt%1.2)<.08 ? 2.4 : 0;
+  { const inWater = S.mode==='play' && camera.position.y<.12 && S.deck!=='wait' && S.deck!=='air';
+    if(cache.mask!==inWater){ cache.mask=inWater; $('#mask').classList.toggle('on',inWater); }
+    lampModel.visible = inWater; beam.visible = inWater && S.lamp!=='off' && camera.position.y<-.2;
+    if(beam.visible) beamMat.color.setHex(S.lamp==='red'?0xff3018:0xfff0c8);
+    lampLens.material.color.setHex(S.lamp==='white'?0xfff6d8:S.lamp==='red'?0xff3a1a:0x332e22);
+    lampModel.position.y=-.24+Math.sin(wt*1.7)*.006; }
+  pbUpdate(dt);
   postMat.uniforms.uNarc.value = S.mode==='play' ? DV.narc : 0;
   updateEnv();
   if(S.mode==='play'||S.mode==='title') updateAnimals(dt);
   updateWorld(dt);
   if(S.mode==='play'){
     updateSurvival(dt);
-    if(S.mode==='play') updateScan(dt, keys.has('KeyF')||mouseScan||pad.scan||touch.scan);
+    if(S.mode==='play') updateScan(dt, keys.has('KeyR')||mouseScan||pad.scan||touch.scan);
     if(S.time-lastAuto>20){ lastAuto=S.time; save(); }
   } else H.scanBox.hidden=true;
   if(cardTimer>0){ cardTimer-=dt; if(cardTimer<=0) H.card.hidden=true; }
@@ -2677,7 +2788,7 @@ function benchItemText(it){
   if(!it) return null;
   if(it.k==='go') return ["Mise à l'eau", 'Prendre ce matériel et aller à l\'eau (Entrée).'];
   if(it.k==='back') return ['Retour', "Revenir à l'écran précédent (Échap)."];
-  if(it.k==='lamp') return ['Lampe de plongée', 'Toujours dans ta poche : L pour l\'allumer (blanc' + (S.up.red?', rouge':'') + ').'];
+  if(it.k==='lamp') return ['Lampe de plongée', 'Toujours avec toi : F pour l\'allumer (blanc' + (S.up.red?', rouge':'') + ').'];
   const r=GEAR_ROWS.find(r=>r.k===it.k); const o=optsOf(r).find(o=>String(o[0])===String(it.v));
   return [`${BENCH_LABEL[it.k]} : ${o?o[1]:it.v}`, r.info?r.info(it.v):''];
 }
