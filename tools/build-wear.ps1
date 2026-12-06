@@ -2,7 +2,7 @@
 #   powershell -ExecutionPolicy Bypass -File tools\build-wear.ps1                    -> version actuelle de wear\app\build.gradle
 #   powershell -ExecutionPolicy Bypass -File tools\build-wear.ps1 -Version 1.0.1     -> passe en 1.0.1 (versionCode + 1)
 #   powershell -ExecutionPolicy Bypass -File tools\build-wear.ps1 -Publish           -> puis crée la release wear-vX.Y.Z avec l'APK
-# Outils attendus : JDK 17, Gradle 8.11.1 dans C:\Android\gradle-8.11.1, SDK dans C:\Android\sdk (android-35).
+# Outils attendus : JDK 17, Gradle 8.11.1 dans D:\Android\gradle-8.11.1, SDK dans D:\Android\sdk (android-35).
 # Clé de signature : wear\keystore\mn90wear.jks + keystore.properties (non commités, à sauvegarder : sans elle,
 # impossible de mettre à jour l'appli déjà installée sur la montre).
 param([string]$Version = '', [switch]$Publish)
@@ -30,10 +30,10 @@ $verJs = "/* Version de l'appli montre publiée — mise à jour par tools/build
 
 $jdk = Get-ChildItem 'C:\Program Files\Microsoft' -Directory -Filter 'jdk-17*' -ErrorAction SilentlyContinue | Select-Object -First 1
 if ($jdk) { $env:JAVA_HOME = $jdk.FullName; $env:Path = "$($jdk.FullName)\bin;$env:Path" }
-if (-not $env:ANDROID_HOME) { $env:ANDROID_HOME = 'C:\Android\sdk' }
+if (-not $env:ANDROID_HOME) { $env:ANDROID_HOME = 'D:\Android\sdk' }
 [IO.File]::WriteAllText((Join-Path $root 'wear\local.properties'), "sdk.dir=$($env:ANDROID_HOME -replace '\\', '/')`n", $utf8)
 
-& 'C:\Android\gradle-8.11.1\bin\gradle.bat' -p (Join-Path $root 'wear') assembleRelease --no-daemon --console=plain
+& 'D:\Android\gradle-8.11.1\bin\gradle.bat' -p (Join-Path $root 'wear') assembleRelease --no-daemon --console=plain
 if ($LASTEXITCODE -ne 0) { throw "La compilation a échoué ($LASTEXITCODE)" }
 
 New-Item -ItemType Directory -Force (Join-Path $root 'release') | Out-Null
